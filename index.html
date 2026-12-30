@@ -772,1477 +772,6 @@
       <div class="header-actions">
         <!-- Dark Mode Toggle -->
         <button class="icon-btn" onclick="toggleDarkMode()" title="Dark Mode">
-          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stify-content: center; }
-    .drawer-overlay { position: fixed; inset: 0; z-index: 75; background: rgba(2, 6, 23, 0.42); }
-    .drawer { position: fixed; top: 62px; right: max(12px, calc(50% - 228px)); z-index: 76; width: 278px; padding: 14px; border-radius: 20px; display: flex; flex-direction: column; gap: 10px; }
-    .drawer-hero { border-radius: 15px; padding: 13px; background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; display: flex; flex-direction: column; gap: 6px; }
-    .drawer-item { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; text-align: left; color: var(--text); }
-    .drawer-item:hover { background: var(--accent-soft); }
-    .var-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .var-card { padding: 10px; border-radius: 13px; border: 1.5px solid var(--border); background: var(--input-bg); text-align: left; display: flex; flex-direction: column; gap: 4px; }
-    .var-card.selected { border-color: var(--accent-2); background: var(--accent-soft); }
-    .detail-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-    .detail-tab { padding: 7px 6px; border-radius: 10px; font-size: 11px; font-weight: 800; background: var(--input-bg); border: 1px solid var(--border); text-align: center; }
-    .detail-tab.active { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; border-color: transparent; }
-    .detail-panel { padding: 11px 12px; border-radius: 13px; background: var(--accent-soft); border: 1px solid var(--border); font-size: 12px; line-height: 1.5; white-space: pre-line; }
-    .video-box { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #0f172a; }
-    .video-frame { width: 100%; aspect-ratio: 16 / 9; display: block; border: none; }
-    .video-fallback { padding: 18px 14px; text-align: center; color: #cbd5e1; font-size: 11.5px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .pm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .pm-btn { padding: 8px 6px; border-radius: 11px; font-size: 11px; font-weight: 800; background: var(--input-bg); border: 1px solid var(--border); text-align: center; }
-    .pm-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
-    .wallet-hero { padding: 18px; border-radius: 20px; background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 65%, #7c3aed 100%); color: #fff; }
-    .row { display: flex; align-items: center; gap: 8px; }
-    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .col { display: flex; flex-direction: column; gap: 6px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .p-12 { padding: 12px; } .p-14 { padding: 14px; }
-    .sec-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
-    .text-xs { font-size: 11.5px; } .text-sm { font-size: 13px; } .text-muted { color: var(--text-muted); }
-    .font-bold { font-weight: 700; } .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .qr-img { width: 165px; height: 165px; object-fit: contain; border-radius: 14px; background: #fff; padding: 6px; border: 1px solid var(--border); margin: 0 auto; display: block; }
-    #toast-wrap { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); z-index: 120; display: flex; flex-direction: column; gap: 6px; width: calc(100% - 32px); max-width: 360px; pointer-events: none; }
-    .toast { padding: 10px 14px; border-radius: 14px; font-size: 12px; font-weight: 700; color: #fff; text-align: center; background: #0f172a; }
-    .toast.ok { background: #10b981; } .toast.err { background: #ef4444; } .toast.info { background: #0284c7; }
-  </style>
-</head>
-<body>
-  <canvas id="snow-canvas"></canvas>
-  <div id="toast-wrap"></div>
-
-  <div id="banned-screen" class="hidden overlay" style="z-index:200;background:#0f172a;">
-    <div class="card modal" style="text-align:center;align-items:center;">
-      <div style="font-size:40px;">🚫</div>
-      <h2 style="font-size:18px;font-weight:800;color:#ef4444;">Access Blocked</h2>
-      <p class="text-xs text-muted">Your account or device has been restricted.</p>
-    </div>
-  </div>
-
-  <div class="app-shell">
-    <header class="header glass">
-      <div class="brand" onclick="switchView('home')">
-        <img id="hdr-avatar" class="brand-avatar" src="" alt="TREZ" />
-        <div class="brand-text">
-          <div class="brand-title">TREZ PANEL OFFICIAL</div>
-          <div class="brand-sub">DIGITAL STORE</div>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button class="icon-btn" onclick="toggleDarkMode()" title="Dark Mode">
-          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/></svg>
-        </button>
-        <button class="icon-btn" onclick="toast('Manual key delivery active!','info')" title="Notifications">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
-          <span class="notif-dot"></span>
-        </button>
-        <button class="icon-btn" onclick="toggleDrawer(true)" title="Menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
-        </button>
-      </div>
-    </header>
-
-    <main class="main">
-      <section id="view-home" class="col" style="gap:13px;">
-        <div class="carousel">
-          <div id="carousel-track" class="carousel-track"></div>
-          <button class="carousel-btn prev" onclick="moveSlide(-1)">‹</button>
-          <button class="carousel-btn next" onclick="moveSlide(1)">›</button>
-          <div id="carousel-dots" class="carousel-dots"></div>
-        </div>
-
-        <div class="social-grid">
-          <a id="link-wa" href="#" target="_blank" rel="noopener" class="card social-card social-wa">
-            <div class="social-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.78 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.47-8.42z"/></svg>
-            </div>
-            <div><div class="social-title">WhatsApp</div><div class="social-sub"><span class="live-dot"></span> Chat with us</div></div>
-          </a>
-          <a id="link-tt" href="#" target="_blank" rel="noopener" class="card social-card social-tt">
-            <div class="social-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64v-2.9a6.34 6.34 0 1 0 5.45 6.26V8.73a8.26 8.26 0 0 0 4.84 1.56V6.84a4.85 4.85 0 0 1-1.07-.15z"/></svg>
-            </div>
-            <div><div class="social-title">TikTok</div><div class="social-sub"><span class="live-dot"></span> Follow us</div></div>
-          </a>
-        </div>
-
-        <div id="cat-pills" class="cat-scroll"></div>
-        <div class="search-wrap">
-          <input id="home-search" class="input search-input" type="text" placeholder="Search panels or products..." oninput="renderProducts()" />
-        </div>
-        <div class="row-between">
-          <h2 id="grid-heading" style="font-size:13px;font-weight:800;text-transform:uppercase;">All Panels</h2>
-          <span id="grid-count" class="badge b-blue">0 Items</span>
-        </div>
-        <div id="prod-grid" class="prod-grid"></div>
-      </section>
-
-      <section id="view-wallet" class="hidden col" style="gap:13px;">
-        <div class="wallet-hero">
-          <div class="text-xs" style="opacity:.88;">Available Wallet Balance</div>
-          <div id="wallet-balance" style="font-size:30px;font-weight:800;margin:4px 0 12px;">रू 0.00</div>
-          <button class="btn btn-block" style="background:#fff;color:#0369a1;" onclick="openAddFundsModal()">+ Add Funds</button>
-        </div>
-        <div id="wallet-tx-list" class="col" style="gap:9px;"></div>
-      </section>
-
-      <section id="view-codes" class="hidden col" style="gap:12px;">
-        <div class="row-between"><h2 style="font-size:17px;font-weight:800;">My Codes</h2><span id="codes-count" class="badge b-purple">0 Keys</span></div>
-        <div id="codes-list" class="col" style="gap:10px;"></div>
-      </section>
-
-      <section id="view-transactions" class="hidden col" style="gap:12px;">
-        <div class="row-between"><h2 style="font-size:17px;font-weight:800;">My Transactions</h2><span id="tx-count" class="badge b-blue">0 Total</span></div>
-        <div id="tx-list" class="col" style="gap:9px;"></div>
-      </section>
-
-      <section id="view-profile" class="hidden col" style="gap:13px;">
-        <div class="card p-14 col" style="align-items:center;text-align:center;gap:10px;">
-          <img id="prof-avatar" src="" style="width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid var(--accent-2);" />
-          <div class="row" style="justify-content:center;flex-wrap:wrap;">
-            <span id="prof-name" style="font-size:16px;font-weight:800;">Customer</span>
-            <span id="prof-tier" class="badge b-purple">Regular</span>
-          </div>
-          <div id="prof-email" class="text-xs text-muted"></div>
-          <div class="grid-2" style="width:100%;">
-            <div class="card p-12"><div class="text-xs text-muted">Orders</div><div id="pro{ padding: 8px 4px; border: none; border-radius: 99px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; }
-    .nav button.active { background: var(--blue-bg); color: var(--primary); }
-
-    .chat-box { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .msg { padding: 9px 12px; border-radius: 14px; font-size: 12.5px; max-width: 82%; }
-    .msg.user { align-self: flex-end; background: var(--primary); color: #fff; }
-    .msg.admin { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); }
-
-    #ban-screen { position: fixed; inset: 0; z-index: 200; background: #090d16; color: #fff; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; }
-    #ban-screen.show { display: flex; }
-    #toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 9px 18px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 160; display: none; }
-  </style>
-</head>
-<body>
-  <div id="ban-screen">
-    <div>
-      <h2 style="color:#ef4444;margin-bottom:8px;">ACCESS BANNED</h2>
-      <p style="font-size:13px;opacity:0.85;">This device/account is permanently banned by Admin.</p>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <header>
-      <div class="brand" onclick="switchView('home')">
-        <img id="hdr-logo" src="" alt="Profile" />
-        <div style="min-width:0;">
-          <div class="brand-title">TREZX PANEL OFFICIAL</div>
-          <div class="brand-sub">Digital Store</div>
-        </div>
-      </div>
-      <div class="hdr-btns">
-        <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
-        <button class="icon-btn" onclick="toast('Manual key delivery active!')">🔔<span class="dot"></span></button>
-        <button class="icon-btn" onclick="toggleDrawer(true)">⋮</button>
-      </div>
-    </header>
-
-    <!-- HOME (No login required to browse) -->
-    <div id="view-home" class="view active" style="padding:0;">
-      <div class="slider-wrap">
-        <div class="slides" id="slides"></div>
-        <div class="slider-empty" id="slides-empty">Admin will upload banners from Admin Panel.</div>
-      </div>
-
-      <div class="ticker">
-        <span>📢</span>
-        <div class="ticker-track"><span class="ticker-txt" id="ticker-txt">Welcome to TREZX PANEL OFFICIAL • Manual Key Delivery</span></div>
-      </div>
-
-      <div class="social-row">
-        <a class="social-card" id="wa-link" href="https://wa.me/" target="_blank">
-          <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#25D366"/><path fill="#fff" d="M23.5 8.5A10.5 10.5 0 0 0 6.9 21.1L5.5 26.5l5.5-1.4A10.5 10.5 0 1 0 23.5 8.5zm-7.5 16a8.6 8.6 0 0 1-4.4-1.2l-.3-.2-3.3.9.9-3.2-.2-.3a8.6 8.6 0 1 1 7.3 4zm4.7-6.4c-.3-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1a7 7 0 0 1-2-1.3 7.7 7.7 0 0 1-1.4-1.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.2-1.2 0-.1-.2-.2-.5-.3z"/></svg>
-          <div><strong>WhatsApp</strong><span>Tap to join our group</span></div>
-        </a>
-        <a class="social-card" id="tt-link" href="https://www.tiktok.com/" target="_blank">
-          <svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0f172a"/><path fill="#25F4EE" d="M21.8 11.4a4.4 4.4 0 0 1-2.6-2.5V8h-2.8v11.6a2.3 2.3 0 1 1-1.6-2.2v-2.9a5.1 5.1 0 1 0 4.4 5.1v-5.7a7.2 7.2 0 0 0 4.2 1.3v-2.8c-.6 0-1.1-.1-1.6-.6z"/><path fill="#FE2C55" d="M23.4 12.1v2.8a7.2 7.2 0 0 1-4.2-1.3v5.7a5.1 5.1 0 1 1-4.4-5.1v2.9a2.3 2.3 0 1 0 1.6 2.2V10.6h2.8v.9a4.4 4.4 0 0 0 2.6 2.5c.5.3 1 .5 1.6.5z"/></svg>
-          <div><strong>TikTok</strong><span>Follow on TikTok</span></div>
-        </a>
-      </div>
-
-      <div class="sec"><i></i><h2>Categories</h2></div>
-      <div class="cats" id="cats"></div>
-
-      <div class="search-box">
-        <input id="search-inp" type="text" placeholder="🔍 Search panels..." oninput="renderPanels()" />
-      </div>
-
-      <div class="sec"><i></i><h2>Panels</h2></div>
-      <div class="grid" id="panels"></div>
-    </div>
-
-    <!-- WALLET -->
-    <div id="view-wallet" class="view">
-      <div class="wallet-hero">
-        <div style="font-size:12px;opacity:.9;">Available Balance</div>
-        <div class="amt" id="wallet-bal">Rs. 0</div>
-        <button class="btn" style="background:#fff;color:#0284c7;margin:0;" onclick="document.getElementById('topup-amt').focus()">+ Add Funds</button>
-      </div>
-      <div class="card">
-        <h3 style="font-size:14px;font-weight:800;">Add Funds (Manual Verification)</h3>
-        <div class="amt-grid">
-          <div class="amt-pill" onclick="setAmt(100)">Rs. 100</div>
-          <div class="amt-pill" onclick="setAmt(250)">Rs. 250</div>
-          <div class="amt-pill" onclick="setAmt(500)">Rs. 500</div>
-          <div class="amt-pill" onclick="setAmt(1000)">Rs. 1,000</div>
-          <div class="amt-pill" onclick="setAmt(2000)">Rs. 2,000</div>
-          <div class="amt-pill" onclick="setAmt(5000)">Rs. 5,000</div>
-        </div>
-        <label>Amount (Rs.)</label>
-        <input type="number" id="topup-amt" placeholder="Enter amount" />
-        <div class="tabs" style="margin-top:10px;">
-          <button class="tab active" onclick="slideQR('w-qr',0,this)">eSewa QR</button>
-          <button class="tab" onclick="slideQR('w-qr',1,this)">Bank QR</button>
-        </div>
-        <div class="qr-slider" id="w-qr">
-          <div class="qr-slide"><img id="w-esewa" src="" alt="eSewa" /></div>
-          <div class="qr-slide"><img id="w-bank" src="" alt="Bank" /></div>
-        </div>
-        <label>Payment Screenshot (Gallery)</label>
-        <input type="file" id="topup-ss" accept="image/*" />
-        <button class="btn btn-green" onclick="submitTopup()">Submit Request</button>
-      </div>
-      <div class="card">
-        <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;">My Transactions</h3>
-        <div id="tx-list"></div>
-      </div>
-    </div>
-
-    <!-- CODES -->
-    <div id="view-codes" class="view">
-      <div class="row" style="margin-bottom:10px;">
-        <h2 style="font-size:20px;font-weight:900;">My Codes</h2>
-        <span class="pill ok" id="codes-cnt">0</span>
-      </div>
-      <div id="codes-list"></div>
-    </div>
-
-    <!-- ME -->
-    <div id="view-me" class="view">
-      <div class="card" style="text-align:center;">
-        <img id="me-avatar" src="" style="width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid var(--primary);" />
-        <div style="font-weight:900;font-size:16px;margin-top:6px;" id="me-name">User</div>
-        <div style="font-size:12px;color:var(--muted);" id="me-email"></div>
-        <label style="text-align:left;">Profile Photo (Gallery)</label>
-        <input type="file" accept="image/*" onchange="updateAvatar(this)" />
-        <label style="text-align:left;">Name</label>
-        <input type="text" id="me-name-inp" />
-        <button class="btn" onclick="saveProfile()">Save Profile</button>
-        <button class="btn btn-green" onclick="switchView('wallet')">Add Funds</button>
-      </div>
-      <div class="card" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
-        <div><strong id="st-ord">0</strong><div style="font-size:11px;color:var(--muted);">Orders</div></div>
-        <div><strong id="st-sp">Rs. 0</strong><div style="font-size:11px;color:var(--muted);">Spent</div></div>
-        <div><strong id="st-jn">-</strong><div style="font-size:11px;color:var(--muted);">Joined</div></div>
-      </div>
-      <div class="card">
-        <button class="d-btn" onclick="switchView('support')">💬 Contact Support</button>
-        <div style="height:8px;"></div>
-        <button class="d-btn" onclick="switchView('wallet')">💳 My Transactions</button>
-      </div>
-    </div>
-
-    <!-- SUPPORT -->
-    <div id="view-support" class="view">
-      <div class="card">
-        <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;">Support Chat</h3>
-        <div class="chat-box" id="chat-box"></div>
-        <div style="display:flex;gap:8px;">
-          <input id="chat-inp" type="text" placeholder="Message Admin..." style="margin:0;" />
-          <button class="btn" style="width:84px;margin:0;" onclick="sendChat()">Send</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DRAWER -->
-  <div class="drawer-bg" id="drw-bg" onclick="toggleDrawer(false)"></div>
-  <div class="drawer" id="drw">
-    <div class="drawer-top">
-      <div class="row"><strong id="drw-name">Guest</strong><button onclick="toggleDrawer(false)" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button></div>
-      <div id="drw-email" style="font-size:11.5px;opacity:.8;margin-top:2px;">Not signed in</div>
-      <div style="margin-top:10px;font-weight:900;">BALANCE: <span id="drw-bal">Rs. 0</span></div>
-      <button class="btn" id="drw-login" onclick="openModal('auth-modal')">Sign in with Google</button>
-      <button class="btn btn-outline" id="drw-logout" style="display:none;color:#fff;border-color:rgba(255,255,255,.3);" onclick="logoutAuth()">Logout</button>
-    </div>
-    <div class="drawer-menu">
-      <button class="d-btn" onclick="needAuth(()=>{switchView('wallet');toggleDrawer(false);})">💰 Add Funds</button>
-      <button class="d-btn" onclick="needAuth(()=>{switchView('me');toggleDrawer(false);})">👤 My Account</button>
-      <button class="d-btn" onclick="needAuth(()=>{switchView('wallet');toggleDrawer(false);})">⇄ My Transaction</button>
-      <button class="d-btn" onclick="needAuth(()=>{switchView('codes');toggleDrawer(false);})">🔑 My Code</button>
-      <button class="d-btn" onclick="needAuth(()=>{switchView('support     display: flex;
-      flex-direction: column;
-    }
-    .prod-img-wrap {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      background: #0f172a;
-      overflow: hidden;
-    }
-    .prod-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .prod-badge {
-      position: absolute;
-      top: 7px;
-      right: 7px;
-    }
-    .prod-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-    .prod-name {
-      font-size: 12.5px;
-      font-weight: 800;
-      line-height: 1.25;
-    }
-    .prod-price {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-    .prod-price strong {
-      color: var(--accent);
-      font-size: 13.5px;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 800;
-      text-align: center;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
-    }
-    .btn-green { background: #10b981; color: #fff; }
-    .btn-soft { background: var(--accent-soft); color: var(--accent); }
-    .btn-outline {
-      background: var(--input-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-block { width: 100%; }
-    .btn-sm { padding: 6px 10px; font-size: 10.5px; border-radius: 9px; }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 22px);
-      max-width: 458px;
-      z-index: 40;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 7px 6px;
-      border-radius: 99px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.18);
-    }
-    .nav-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      padding: 5px 14px;
-      border-radius: 99px;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-    .nav-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    /* Modals & Drawer */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(2, 6, 23, 0.62);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      overflow-y: auto;
-    }
-    .modal {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 18px;
-      border-radius: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-    .modal-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--text);
-      font-weight: 800;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Three-dot Drawer */
-    .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 75;
-      background: rgba(2, 6, 23, 0.42);
-    }
-    .drawer {
-      position: fixed;
-      top: 62px;
-      right: max(12px, calc(50% - 228px));
-      z-index: 76;
-      width: 278px;
-      padding: 14px;
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .drawer-hero {
-      border-radius: 15px;
-      padding: 13px;
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .drawer-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: left;
-      color: var(--text);
-    }
-    .drawer-item:hover { background: var(--accent-soft); }
-
-    /* Variants Grid */
-    .var-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .var-card {
-      padding: 10px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: var(--input-bg);
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .var-card.selected {
-      border-color: var(--accent-2);
-      background: var(--accent-soft);
-    }
-    .var-card:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    /* 4-Tab Panel Details */
-    .detail-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-    }
-    .detail-tab {
-      padding: 7px 6px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 800;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-align: center;
-    }
-    .detail-tab.active {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-      border-color: transparent;
-    }
-    .detail-panel {
-      padding: 11px 12px;
-      border-radius: 13px;
-      background: var(--accent-soft);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      line-height: 1.5;
-      white-space: pre-line;
-      word-break: break-word;
-    }
-
-    /* Video Setup Box */
-    .video-box {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #0f172a;
-    }
-    .video-frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      display: block;
-      border: none;
-    }
-    .video-fallback {
-      padding: 18px 14px;
-      text-align: center;
-      color: #cbd5e1;
-      font-size: 11.5px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Payment Method Buttons */
-    .pm-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .pm-btn {
-      padding: 8px 6px;
-      border-radius: 11px;
-      font-size: 11px;
-      font-weight: 800;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-    .pm-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    /* Wallet Hero */
-    .wallet-hero {
-      padding: 18px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 65%, #7c3aed 100%);
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.3);
-    }
-
-    /* Helpers */
-    .row { display: flex; align-items: center; gap: 8px; }
-    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .col { display: flex; flex-direction: column; gap: 6px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .p-12 { padding: 12px; }
-    .p-14 { padding: 14px; }
-    .sec-label {
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
-    }
-    .text-xs { font-size: 11.5px; }
-    .text-sm { font-size: 13px; }
-    .text-muted { color: var(--text-muted); }
-    .font-bold { font-weight: 700; }
-    .font-extrabold { font-weight: 800; }
-    .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .divider { height: 1px; background: var(--border); margin: 4px 0; }
-    .qr-img {
-      width: 165px;
-      height: 165px;
-      object-fit: contain;
-      border-radius: 14px;
-      background: #fff;
-      padding: 6px;
-      border: 1px solid var(--border);
-      margin: 0 auto;
-      display: block;
-    }
-
-    /* Toast */
-    #toast-wrap {
-      position: fixed;
-      top: 66px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 120;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      width: calc(100% - 32px);
-      max-width: 360px;
-      pointer-events: none;
-    }
-    .toast {
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
-      background: #0f172a;
-    }
-    .toast.ok { background: #10b981; }
-    .toast.err { background: #ef4444; }
-    .toast.info { background: #0284c7; }
-  </style>
-</head>
-<body>
-
-  <!-- Subtle Slow Snowfall Canvas -->
-  <canvas id="snow-canvas"></canvas>
-
-  <!-- Toast Container -->
-  <div id="toast-wrap"></div>
-
-  <!-- Full-Screen Banned Guard (Account / IP / Device) -->
-  <div id="banned-screen" class="hidden overlay" style="z-index: 200; background: #0f172a;">
-    <div class="card modal" style="text-align: center; align-items: center;">
-      <div style="font-size: 40px;">🚫</div>
-      <h2 style="font-size: 18px; font-weight: 800; color: #ef4444;">Access Blocked</h2>
-      <p class="text-xs text-muted">Your Account, IP, or Device has been restricted by TREZ PANEL OFFICIAL.</p>
-      <span class="badge b-red">BANNED</span>
-    </div>
-  </div>
-
-  <!-- Main App Shell -->
-  <div class="app-shell">
-
-    <!-- 1. TOP HEADER -->
-    <header class="header glass">
-      <div class="brand" onclick="switchView('home')">
-        <img id="hdr-avatar" class="brand-avatar" src="" alt="TREZ" />
-        <div class="brand-text">
-          <div class="brand-title">TREZ PANEL OFFICIAL</div>
-          <div class="brand-sub">DIGITAL STORE</div>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <!-- Dark Mode Toggle -->
-        <button class="icon-btn" onclick="toggleDarkMode()" title="Dark Mode">
-          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" s<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TREZ PANEL OFFICIAL — DIGITAL STORE</title>
-  <style>
-    /* =====================================================================
-       PURE EMBEDDED CSS — ZERO EXTERNAL DEPENDENCIES
-       Light-Blue & White Translucent Glassmorphism + Full Dark Mode
-    ===================================================================== */
-    :root {
-      --bg-grad: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 45%, #ffffff 100%);
-      --glass-bg: rgba(255, 255, 255, 0.85);
-      --glass-card: rgba(255, 255, 255, 0.94);
-      --border: rgba(186, 230, 253, 0.9);
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --accent: #0284c7;
-      --accent-2: #0ea5e9;
-      --accent-soft: #e0f2fe;
-      --input-bg: #ffffff;
-      --shadow: 0 8px 24px rgba(14, 165, 233, 0.12);
-      --green: #10b981;
-      --green-soft: #d1fae5;
-      --pink: #ec4899;
-      --pink-soft: #fce7f3;
-      --purple: #8b5cf6;
-      --purple-soft: #ede9fe;
-      --yellow: #f59e0b;
-      --yellow-soft: #fef3c7;
-      --danger: #ef4444;
-      --danger-soft: #fee2e2;
-    }
-
-    body.dark {
-      --bg-grad: linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #1e293b 100%);
-      --glass-bg: rgba(15, 23, 42, 0.88);
-      --glass-card: rgba(30, 41, 59, 0.94);
-      --border: rgba(56, 189, 248, 0.24);
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #0ea5e9;
-      --accent-soft: rgba(56, 189, 248, 0.16);
-      --input-bg: #0f172a;
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-      --green-soft: rgba(16, 185, 129, 0.2);
-      --pink-soft: rgba(236, 72, 153, 0.2);
-      --purple-soft: rgba(139, 92, 246, 0.2);
-      --yellow-soft: rgba(245, 158, 11, 0.2);
-      --danger-soft: rgba(239, 68, 68, 0.22);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
-      background: var(--bg-grad);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    svg {
-      display: inline-block;
-      flex-shrink: 0;
-      max-width: 100%;
-      max-height: 100%;
-    }
-
-    button, input, textarea, select {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
-    }
-    button:active { transform: scale(0.97); }
-
-    .hidden { display: none !important; }
-
-    /* Snowfall Canvas */
-    #snow-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* App Container */
-    .app-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      padding-bottom: 90px;
-    }
-
-    /* Glass Surfaces */
-    .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .card {
-      background: var(--glass-card);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    /* Header */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      gap: 10px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      cursor: pointer;
-    }
-    .brand-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--accent-2);
-      flex-shrink: 0;
-    }
-    .brand-text { min-width: 0; }
-    .brand-title {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-sub {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-top: 1px;
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .icon-btn {
-      position: relative;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .notif-dot {
-      position: absolute;
-      top: 7px;
-      right: 7px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--pink);
-      border: 1.5px solid var(--glass-card);
-    }
-
-    /* Main Content */
-    .main {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* Banner Carousel */
-    .carousel {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      background: #0f172a;
-      aspect-ratio: 16 / 8;
-    }
-    .carousel-track {
-      display: flex;
-      height: 100%;
-      transition: transform 0.35s ease;
-    }
-    .carousel-slide {
-      min-width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.55);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .carousel-btn.prev { left: 8px; }
-    .carousel-btn.next { right: 8px; }
-    .carousel-dots {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 5px;
-    }
-    .carousel-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.5);
-      transition: width 0.2s ease, background 0.2s ease;
-    }
-    .carousel-dot.active {
-      width: 18px;
-      background: #38bdf8;
-    }
-
-    /* Social Cards (WhatsApp & TikTok) */
-    .social-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .social-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 16px;
-      text-decoration: none;
-      color: inherit;
-      font-size: 12px;
-    }
-    .social-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .social-wa .social-icon { background: #22c55e; color: #fff; }
-    .social-tt .social-icon { background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
-    .social-title { font-weight: 800; font-size: 12px; }
-    .social-sub { font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
-    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; display: inline-block; }
-
-    /* Category Pills */
-    .cat-scroll {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .cat-scroll::-webkit-scrollbar { display: none; }
-    .cat-pill {
-      padding: 7px 14px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-      background: var(--glass-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .cat-pill.active {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
-    }
-
-    /* Search & Inputs */
-    .search-wrap { position: relative; }
-    .search-wrap svg {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-    }
-    .input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 12.5px;
-      outline: none;
-    }
-    .input:focus {
-      border-color: var(--accent-2);
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
-    }
-    .search-input { padding-left: 36px; border-radius: 15px; }
-
-    /* Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 99px;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      text-transform: uppercase;
-    }
-    .b-green { background: var(--green-soft); color: #059669; }
-    .b-yellow { background: var(--yellow-soft); color: #b45309; }
-    .b-pink { background: var(--pink-soft); color: #be185d; }
-    .b-purple { background: var(--purple-soft); color: #6d28d9; }
-    .b-blue { background: var(--accent-soft); color: var(--accent); }
-    .b-red { background: var(--danger-soft); color: #b91c1c; }
-    body.dark .b-green { color: #34d399; }
-    body.dark .b-yellow { color: #fbbf24; }
-    body.dark .b-pink { color: #f472b6; }
-    body.dark .b-purple { color: #c4b5fd; }
-    body.dark .b-red { color: #f87171; }
-
-    /* Product Grid */
-    .prod-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 11px;
-    }
-    .prod-card {
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .prod-img-wrap {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      background: #0f172a;
-      overflow: hidden;
-    }
-    .prod-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .prod-badge {
-      position: absolute;
-      top: 7px;
-      right: 7px;
-    }
-    .prod-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-    .prod-name {
-      font-size: 12.5px;
-      font-weight: 800;
-      line-height: 1.25;
-    }
-    .prod-price {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-    .prod-price strong {
-      color: var(--accent);
-      font-size: 13.5px;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 800;
-      text-align: center;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
-    }
-    .btn-green { background: #10b981; color: #fff; }
-    .btn-soft { background: var(--accent-soft); color: var(--accent); }
-    .btn-outline {
-      background: var(--input-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-block { width: 100%; }
-    .btn-sm { padding: 6px 10px; font-size: 10.5px; border-radius: 9px; }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 22px);
-      max-width: 458px;
-      z-index: 40;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 7px 6px;
-      border-radius: 99px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.18);
-    }
-    .nav-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      padding: 5px 14px;
-      border-radius: 99px;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-    .nav-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    /* Modals & Drawer */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(2, 6, 23, 0.62);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      overflow-y: auto;
-    }
-    .modal {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 18px;
-      border-radius: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-    .modal-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--text);
-      font-weight: 800;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Three-dot Drawer */
-    .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 75;
-      background: rgba(2, 6, 23, 0.42);
-    }
-    .drawer {
-      position: fixed;
-      top: 62px;
-      right: max(12px, calc(50% - 228px));
-      z-index: 76;
-      width: 278px;
-      padding: 14px;
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .drawer-hero {
-      border-radius: 15px;
-      padding: 13px;
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .drawer-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: left;
-      color: var(--text);
-    }
-    .drawer-item:hover { background: var(--accent-soft); }
-
-    /* Variants Grid */
-    .var-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .var-card {
-      padding: 10px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: var(--input-bg);
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .var-card.selected {
-      border-color: var(--accent-2);
-      background: var(--accent-soft);
-    }
-    .var-card:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    /* 4-Tab Panel Details */
-    .detail-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-    }
-    .detail-tab {
-      padding: 7px 6px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 800;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-align: center;
-    }
-    .detail-tab.active {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-      border-color: transparent;
-    }
-    .detail-panel {
-      padding: 11px 12px;
-      border-radius: 13px;
-      background: var(--accent-soft);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      line-height: 1.5;
-      white-space: pre-line;
-      word-break: break-word;
-    }
-
-    /* Video Setup Box */
-    .video-box {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #0f172a;
-    }
-    .video-frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      display: block;
-      border: none;
-    }
-    .video-fallback {
-      padding: 18px 14px;
-      text-align: center;
-      color: #cbd5e1;
-      font-size: 11.5px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Payment Method Buttons */
-    .pm-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .pm-btn {
-      padding: 8px 6px;
-      border-radius: 11px;
-      font-size: 11px;
-      font-weight: 800;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-    .pm-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    /* Wallet Hero */
-    .wallet-hero {
-      padding: 18px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 65%, #7c3aed 100%);
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.3);
-    }
-
-    /* Helpers */
-    .row { display: flex; align-items: center; gap: 8px; }
-    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .col { display: flex; flex-direction: column; gap: 6px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .p-12 { padding: 12px; }
-    .p-14 { padding: 14px; }
-    .sec-label {
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
-    }
-    .text-xs { font-size: 11.5px; }
-    .text-sm { font-size: 13px; }
-    .text-muted { color: var(--text-muted); }
-    .font-bold { font-weight: 700; }
-    .font-extrabold { font-weight: 800; }
-    .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .divider { height: 1px; background: var(--border); margin: 4px 0; }
-    .qr-img {
-      width: 165px;
-      height: 165px;
-      object-fit: contain;
-      border-radius: 14px;
-      background: #fff;
-      padding: 6px;
-      border: 1px solid var(--border);
-      margin: 0 auto;
-      display: block;
-    }
-
-    /* Toast */
-    #toast-wrap {
-      position: fixed;
-      top: 66px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 120;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      width: calc(100% - 32px);
-      max-width: 360px;
-      pointer-events: none;
-    }
-    .toast {
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
-      background: #0f172a;
-    }
-    .toast.ok { background: #10b981; }
-    .toast.err { background: #ef4444; }
-    .toast.info { background: #0284c7; }
-  </style>
-</head>
-<body>
-
-  <!-- Subtle Slow Snowfall Canvas -->
-  <canvas id="snow-canvas"></canvas>
-
-  <!-- Toast Container -->
-  <div id="toast-wrap"></div>
-
-  <!-- Full-Screen Banned Guard (Account / IP / Device) -->
-  <div id="banned-screen" class="hidden overlay" style="z-index: 200; background: #0f172a;">
-    <div class="card modal" style="text-align: center; align-items: center;">
-      <div style="font-size: 40px;">🚫</div>
-      <h2 style="font-size: 18px; font-weight: 800; color: #ef4444;">Access Blocked</h2>
-      <p class="text-xs text-muted">Your Account, IP, or Device has been restricted by TREZ PANEL OFFICIAL.</p>
-      <span class="badge b-red">BANNED</span>
-    </div>
-  </div>
-
-  <!-- Main App Shell -->
-  <div class="app-shell">
-
-    <!-- 1. TOP HEADER -->
-    <header class="header glass">
-      <div class="brand" onclick="switchView('home')">
-        <img id="hdr-avatar" class="brand-avatar" src="" alt="TREZ" />
-        <div class="brand-text">
-          <div class="brand-title">TREZ PANEL OFFICIAL</div>
-          <div class="brand-sub">DIGITAL STORE</div>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <!-- Dark Mode Toggle -->
-        <button class="icon-btn" onclick="toggleDarkMode()" title="Dark Mode">
           <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
@@ -2434,7 +963,7 @@
     <!-- Guest Box -->
     <div id="drawer-guest" class="drawer-hero" style="background: linear-gradient(135deg, #0f172a, #0369a1);">
       <div style="font-size: 13px; font-weight: 800;">Welcome to TREZ Store</div>
-      <div style="font-size: 10.5px; opacity: 0.85;">Sign in to buy panels, manage wallet &amp; view keys.</div>
+      <div style="font-size: 10.5px; opacity: 0.85;">Sign in with Google to buy panels, manage wallet &amp; view keys.</div>
       <button class="btn btn-block" style="background: #fff; color: #0f172a; margin-top: 4px;" onclick="toggleDrawer(false); openGoogleModal();">
         <svg width="18" height="18" viewBox="0 0 24 24">
           <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -2478,7 +1007,7 @@
     </div>
   </div>
 
-  <!-- JUST-IN-TIME GOOGLE LOGIN MODAL -->
+  <!-- FIREBASE GOOGLE LOGIN MODAL (NO DEMO ACCOUNT) -->
   <div id="google-modal" class="hidden overlay" style="z-index: 100;">
     <div class="card modal" style="max-width: 330px; text-align: center;">
       <button class="modal-close" onclick="closeGoogleModal()">✕</button>
@@ -2488,8 +1017,8 @@
         </svg>
       </div>
       <h3 style="font-size: 17px; font-weight: 800;">Sign in to continue</h3>
-      <p class="text-xs text-muted">Login with Google to place orders, add funds, or view your keys.</p>
-      <button class="btn btn-outline btn-block" style="padding: 11px;" onclick="simulatedGoogleLogin()">
+      <p class="text-xs text-muted">Login with your Google ID via Firebase to place orders, add funds, or view your keys.</p>
+      <button class="btn btn-outline btn-block" style="padding: 11px;" onclick="firebaseGoogleLogin()">
         <svg width="20" height="20" viewBox="0 0 24 24">
           <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
           <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -2498,7 +1027,6 @@
         </svg>
         Continue with Google
       </button>
-      <p style="font-size: 10px; color: var(--text-muted);">Demo mode: instant sign-in saved in localStorage.</p>
     </div>
   </div>
 
@@ -2591,12 +1119,44 @@
     </div>
   </div>
 
+  <!-- Firebase Compat SDK (Auth + Realtime Database) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
   <script>
     /* =====================================================================
-       CLOUDFLARE READY API CONFIG
-       Point API_BASE to your Cloudflare Workers + D1 + R2 backend when live.
+       FIREBASE CONFIG FOR GOOGLE LOGIN & REALTIME DB
+       Replace these placeholder values with your Firebase Console config.
     ===================================================================== */
-    const API_BASE = 'https://your-worker.trezpanel.workers.dev/api';
+    const FIREBASE_CONFIG = {
+      apiKey: 'YOUR_FIREBASE_API_KEY',
+      authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
+      databaseURL: 'https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com',
+      projectId: 'YOUR_PROJECT_ID',
+      storageBucket: 'YOUR_PROJECT_ID.appspot.com',
+      messagingSenderId: 'YOUR_SENDER_ID',
+      appId: 'YOUR_APP_ID'
+    };
+
+    let firebaseReady = false;
+    let auth = null;
+    let db = null;
+    let googleProvider = null;
+
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(FIREBASE_CONFIG);
+      }
+      auth = firebase.auth();
+      db = firebase.database();
+      googleProvider = new firebase.auth.GoogleAuthProvider();
+      googleProvider.setCustomParameters({ prompt: 'select_account' });
+      firebaseReady = !FIREBASE_CONFIG.apiKey.startsWith('YOUR_');
+    } catch (e) {
+      firebaseReady = false;
+    }
+
     const STORAGE_KEY = 'trez_user_storefront_v1';
 
     const DEFAULT_STATE = {
@@ -2616,11 +1176,12 @@
         categories: ['Free Fire Non Root', 'Free Fire Root', 'Free Fire iOS', 'PUBG Mobile']
       },
       user: {
+        uid: '',
         isLoggedIn: false,
-        name: 'Guest User',
+        name: '',
         email: '',
-        avatar: 'https://placehold.co/120x120/0284c7/ffffff?text=U',
-        balance: 500,
+        avatar: 'https://placehold.co/120x120/0284c7/ffffff?text=G',
+        balance: 0,
         tier: 'Regular',
         banned: false
       },
@@ -2696,21 +1257,7 @@
           ]
         }
       ],
-      orders: [
-        {
-          id: '#21001',
-          type: 'ORDER',
-          userEmail: '',
-          panelName: 'Drip Client Apkmod',
-          variant: '1 Day',
-          amount: 75,
-          method: 'Wallet Pay',
-          date: '2026-12-29 08:15 PM',
-          status: 'APPROVED',
-          key: 'TREZ-8842-XKLA-1102',
-          proof: ''
-        }
-      ],
+      orders: [],
       seenNotices: {}
     };
 
@@ -2730,7 +1277,13 @@
     function loadState() {
       try {
         const s = localStorage.getItem(STORAGE_KEY);
-        if (s) return JSON.parse(s);
+        if (s) {
+          const parsed = JSON.parse(s);
+          return Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed, {
+            settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {}),
+            user: Object.assign({}, DEFAULT_STATE.user, parsed.user || {})
+          });
+        }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
@@ -2758,9 +1311,9 @@
       document.getElementById('icon-sun').classList.toggle('hidden', !state.darkMode);
     }
 
-    // ==================== AUTH (JUST-IN-TIME GOOGLE LOGIN) ====================
+    // ==================== AUTH (FIREBASE GOOGLE LOGIN — NO DEMO) ====================
     function requireLogin(fn) {
-      if (state.user && state.user.isLoggedIn) {
+      if (state.user && state.user.isLoggedIn && state.user.uid) {
         fn();
       } else {
         pendingAuthFn = fn;
@@ -2774,14 +1327,130 @@
       document.getElementById('google-modal').classList.add('hidden');
       pendingAuthFn = null;
     }
-   function simulatedGoogleLogin() {
-  window.location.href = "/auth/google";
-}
-    function logoutGoogle() {
-      state.user.isLoggedIn = false;
+
+    async function firebaseGoogleLogin() {
+      if (!auth || !googleProvider) {
+        toast('Firebase Auth not initialized. Add FIREBASE_CONFIG.', 'error');
+        return;
+      }
+      try {
+        const result = await auth.signInWithPopup(googleProvider);
+        const u = result.user;
+        state.user.uid = u.uid;
+        state.user.isLoggedIn = true;
+        state.user.name = u.displayName || 'Google User';
+        state.user.email = u.email || '';
+        state.user.avatar = u.photoURL || 'https://placehold.co/120x120/0284c7/ffffff?text=G';
+
+        if (db && firebaseReady) {
+          const userRef = db.ref('users/' + u.uid);
+          const snap = await userRef.once('value');
+          if (!snap.exists()) {
+            await userRef.set({
+              name: state.user.name,
+              email: state.user.email,
+              avatar: state.user.avatar,
+              balance: 0,
+              tier: 'Regular',
+              banned: false
+            });
+          } else {
+            const d = snap.val();
+            state.user.balance = Number(d.balance || 0);
+            state.user.tier = d.tier || 'Regular';
+            state.user.banned = !!d.banned;
+            if (d.name) state.user.name = d.name;
+            if (d.avatar) state.user.avatar = d.avatar;
+          }
+        }
+
+        saveState();
+        document.getElementById('google-modal').classList.add('hidden');
+        document.getElementById('banned-screen').classList.toggle('hidden', !state.user.banned);
+        toast('Signed in with Google!', 'success');
+
+        if (typeof pendingAuthFn === 'function') {
+          const fn = pendingAuthFn;
+          pendingAuthFn = null;
+          fn();
+        }
+      } catch (err) {
+        toast(err && err.message ? err.message : 'Google login failed.', 'error');
+      }
+    }
+
+    async function logoutGoogle() {
+      try {
+        if (auth) await auth.signOut();
+      } catch (e) {}
+      state.user = Object.assign({}, DEFAULT_STATE.user);
       saveState();
       toast('Logged out.', 'info');
       switchView('home');
+    }
+
+    function initFirebaseSync() {
+      if (!auth || !db || !firebaseReady) return;
+
+      auth.onAuthStateChanged(async (u) => {
+        if (u) {
+          state.user.uid = u.uid;
+          state.user.isLoggedIn = true;
+          state.user.email = u.email || '';
+          if (!state.user.name) state.user.name = u.displayName || 'Google User';
+          if (u.photoURL && state.user.avatar === DEFAULT_STATE.user.avatar) {
+            state.user.avatar = u.photoURL;
+          }
+
+          db.ref('users/' + u.uid).on('value', (snap) => {
+            if (!snap.exists()) return;
+            const d = snap.val();
+            state.user.balance = Number(d.balance || 0);
+            state.user.tier = d.tier || 'Regular';
+            state.user.banned = !!d.banned;
+            if (d.name) state.user.name = d.name;
+            if (d.avatar) state.user.avatar = d.avatar;
+            document.getElementById('banned-screen').classList.toggle('hidden', !state.user.banned);
+            saveState();
+            renderWallet();
+            renderProfile();
+          });
+
+          db.ref('orders/' + u.uid).on('value', (snap) => {
+            const val = snap.val();
+            if (val) {
+              state.orders = Object.values(val).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+              saveState();
+              renderWallet();
+              renderTransactions();
+              renderCodes();
+              renderProfile();
+            }
+          });
+        } else {
+          state.user = Object.assign({}, DEFAULT_STATE.user);
+          saveState();
+        }
+      });
+
+      db.ref('settings').on('value', (snap) => {
+        if (snap.exists()) {
+          state.settings = Object.assign({}, state.settings, snap.val());
+          saveState();
+          renderHeaderAndLinks();
+          renderCarousel();
+          renderCategories();
+        }
+      });
+
+      db.ref('products').on('value', (snap) => {
+        if (snap.exists()) {
+          const val = snap.val();
+          state.products = Array.isArray(val) ? val : Object.values(val);
+          saveState();
+          renderProducts();
+        }
+      });
     }
 
     // ==================== NAVIGATION & DRAWER ====================
@@ -2789,13 +1458,13 @@
       document.getElementById('drawer-overlay').classList.toggle('hidden', !show);
       document.getElementById('drawer').classList.toggle('hidden', !show);
       if (show) {
-        const loggedIn = !!state.user.isLoggedIn;
+        const loggedIn = !!(state.user.isLoggedIn && state.user.uid);
         document.getElementById('drawer-guest').classList.toggle('hidden', loggedIn);
         document.getElementById('drawer-user').classList.toggle('hidden', !loggedIn);
         document.getElementById('drawer-logout').classList.toggle('hidden', !loggedIn);
         if (loggedIn) {
           document.getElementById('drawer-email').textContent = state.user.email;
-          document.getElementById('drawer-balance').textContent = `रू ${state.user.balance.toFixed(2)}`;
+          document.getElementById('drawer-balance').textContent = `रू ${Number(state.user.balance || 0).toFixed(2)}`;
         }
       }
     }
@@ -2806,7 +1475,7 @@
 
     function switchView(view) {
       const protectedViews = ['wallet', 'codes', 'transactions', 'profile'];
-      if (protectedViews.includes(view) && !state.user.isLoggedIn) {
+      if (protectedViews.includes(view) && !(state.user.isLoggedIn && state.user.uid)) {
         requireLogin(() => switchView(view));
         return;
       }
@@ -2834,7 +1503,7 @@
     }
 
     function renderCarousel() {
-      const banners = state.settings.banners;
+      const banners = state.settings.banners || [];
       document.getElementById('carousel-track').innerHTML = banners.map(src =>
         `<img class="carousel-slide" src="${src}" alt="Banner" />`
       ).join('');
@@ -2848,7 +1517,7 @@
       document.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === slideIdx));
     }
     function moveSlide(dir) {
-      const len = state.settings.banners.length;
+      const len = (state.settings.banners || []).length;
       if (!len) return;
       slideIdx = (slideIdx + dir + len) % len;
       updateCarouselPos();
@@ -2859,7 +1528,7 @@
     }
 
     function renderCategories() {
-      const cats = ['ALL', ...state.settings.categories];
+      const cats = ['ALL', ...(state.settings.categories || [])];
       document.getElementById('cat-pills').innerHTML = cats.map(c =>
         `<button class="cat-pill ${selectedCategory === c ? 'active' : ''}" onclick="selectCat('${c}')">${c === 'ALL' ? 'All' : c}</button>`
       ).join('');
@@ -2873,14 +1542,15 @@
 
     function renderProducts() {
       const q = (document.getElementById('home-search').value || '').toLowerCase().trim();
-      const list = state.products.filter(p =>
+      const list = (state.products || []).filter(p =>
         (selectedCategory === 'ALL' || p.category === selectedCategory) &&
         p.name.toLowerCase().includes(q)
       );
       document.getElementById('grid-count').textContent = `${list.length} Items`;
       document.getElementById('prod-grid').innerHTML = list.map(p => {
-        const minPrice = p.variants.length
-          ? Math.min(...p.variants.map(v => state.user.tier === 'Reseller' ? v.resellerPrice : v.price))
+        const vars = p.variants || [];
+        const minPrice = vars.length
+          ? Math.min(...vars.map(v => state.user.tier === 'Reseller' ? v.resellerPrice : v.price))
           : 0;
         const bCls = p.status === 'ONLINE' ? 'b-green' : p.status === 'MAINTENANCE' ? 'b-yellow' : 'b-pink';
         return `<div class="card prod-card">
@@ -2936,13 +1606,11 @@
       document.getElementById('buy-title').textContent = p.name;
       document.getElementById('buy-cat').textContent = p.category;
 
-      selectedVarIdx = Math.max(0, p.variants.findIndex(v => v.status === 'ONLINE'));
+      const vars = p.variants || [];
+      selectedVarIdx = Math.max(0, vars.findIndex(v => v.status === 'ONLINE'));
       renderBuyVariants();
 
-      // Always reset to Rules tab and render 4-tab Panel Details
       switchDetailTab('rules');
-
-      // Always render Video Setup section
       renderVideoSetup(p.videoUrl);
 
       selectBuyPayment('eSewa QR');
@@ -2950,7 +1618,8 @@
     }
     function renderBuyVariants() {
       const p = selectedProduct;
-      document.getElementById('buy-variants').innerHTML = p.variants.map((v, i) => {
+      const vars = p.variants || [];
+      document.getElementById('buy-variants').innerHTML = vars.map((v, i) => {
         const out = v.status !== 'ONLINE';
         const price = state.user.tier === 'Reseller' ? v.resellerPrice : v.price;
         return `<button type="button" class="var-card ${i === selectedVarIdx && !out ? 'selected' : ''}" ${out ? 'disabled' : ''} onclick="selectedVarIdx=${i}; renderBuyVariants();">
@@ -3014,8 +1683,9 @@
       };
       r.readAsDataURL(f);
     }
-    function submitOrder() {
-      if (!state.user.isLoggedIn) {
+
+    async function submitOrder() {
+      if (!(state.user.isLoggedIn && state.user.uid)) {
         requireLogin(() => toast('Signed in! Tap Send Buy Now to complete your order.', 'success'));
         return;
       }
@@ -3031,13 +1701,20 @@
           return;
         }
         state.user.balance -= price;
+        if (db && firebaseReady) {
+          await db.ref('users/' + state.user.uid + '/balance').set(state.user.balance);
+        }
       } else if (!buyProofData) {
         toast('Please upload payment screenshot from gallery.', 'error');
         return;
       }
-      state.orders.unshift({
-        id: '#' + Math.floor(21000 + Math.random() * 8999),
+
+      const orderId = '#' + Math.floor(21000 + Math.random() * 8999);
+      const orderObj = {
+        id: orderId,
+        ts: Date.now(),
         type: 'ORDER',
+        uid: state.user.uid,
         userEmail: state.user.email,
         panelName: selectedProduct.name,
         variant: v.label,
@@ -3047,7 +1724,12 @@
         status: 'PENDING',
         key: '',
         proof: buyProofData
-      });
+      };
+
+      state.orders.unshift(orderObj);
+      if (db && firebaseReady) {
+        await db.ref('orders/' + state.user.uid).push(orderObj);
+      }
       saveState();
       closeBuyModal();
       toast('Order submitted! Pending admin approval.', 'success');
@@ -3056,8 +1738,8 @@
 
     // ==================== WALLET / CODES / TX / PROFILE ====================
     function renderWallet() {
-      document.getElementById('wallet-balance').textContent = `रू ${state.user.balance.toFixed(2)}`;
-      const myTx = state.orders.filter(o => o.userEmail === state.user.email);
+      document.getElementById('wallet-balance').textContent = `रू ${Number(state.user.balance || 0).toFixed(2)}`;
+      const myTx = state.orders.filter(o => o.userEmail === state.user.email || o.uid === state.user.uid);
       document.getElementById('wallet-tx-list').innerHTML = myTx.slice(0, 5).map(renderTxCard).join('')
         || '<div class="card p-14 text-xs text-muted" style="text-align:center;">No transactions yet.</div>';
     }
@@ -3073,13 +1755,20 @@
       document.getElementById('fm-btn-bank').classList.toggle('active', m === 'Bank QR');
       document.getElementById('funds-qr-img').src = m === 'eSewa QR' ? state.settings.esewaQR : state.settings.bankQR;
     }
-    function submitAddFunds() {
+    async function submitAddFunds() {
+      if (!(state.user.isLoggedIn && state.user.uid)) {
+        requireLogin(() => {});
+        return;
+      }
       const amt = parseFloat(document.getElementById('funds-amt').value) || 0;
       if (amt <= 0) { toast('Enter a valid amount.', 'error'); return; }
       if (!fundsProofData) { toast('Upload payment screenshot.', 'error'); return; }
-      state.orders.unshift({
+
+      const txObj = {
         id: '#TOP' + Math.floor(100 + Math.random() * 899),
+        ts: Date.now(),
         type: 'TOPUP',
+        uid: state.user.uid,
         userEmail: state.user.email,
         panelName: 'Wallet Add Funds',
         variant: 'Top-up',
@@ -3089,7 +1778,12 @@
         status: 'PENDING',
         key: '',
         proof: fundsProofData
-      });
+      };
+
+      state.orders.unshift(txObj);
+      if (db && firebaseReady) {
+        await db.ref('orders/' + state.user.uid).push(txObj);
+      }
       saveState();
       document.getElementById('funds-modal').classList.add('hidden');
       toast('Top-up submitted for approval!', 'success');
@@ -3110,13 +1804,13 @@
       </div>`;
     }
     function renderTransactions() {
-      const myTx = state.orders.filter(o => o.userEmail === state.user.email);
+      const myTx = state.orders.filter(o => o.userEmail === state.user.email || o.uid === state.user.uid);
       document.getElementById('tx-count').textContent = `${myTx.length} Total`;
       document.getElementById('tx-list').innerHTML = myTx.map(renderTxCard).join('')
         || '<div class="card p-14 text-xs text-muted" style="text-align:center;">No transactions yet.</div>';
     }
     function renderCodes() {
-      const keys = state.orders.filter(o => o.userEmail === state.user.email && o.type === 'ORDER' && o.status === 'APPROVED' && o.key);
+      const keys = state.orders.filter(o => (o.userEmail === state.user.email || o.uid === state.user.uid) && o.type === 'ORDER' && o.status === 'APPROVED' && o.key);
       document.getElementById('codes-count').textContent = `${keys.length} Keys`;
       document.getElementById('codes-list').innerHTML = keys.map(o => `
         <div class="card p-12 col" style="gap: 8px;">
@@ -3141,20 +1835,23 @@
       toast('Key copied!', 'success');
     }
     function renderProfile() {
-      const myOrders = state.orders.filter(o => o.userEmail === state.user.email && o.type === 'ORDER');
+      const myOrders = state.orders.filter(o => (o.userEmail === state.user.email || o.uid === state.user.uid) && o.type === 'ORDER');
       const spent = myOrders.filter(o => o.status === 'APPROVED').reduce((s, o) => s + o.amount, 0);
       document.getElementById('prof-avatar').src = state.user.avatar;
-      document.getElementById('prof-name').textContent = state.user.name;
-      document.getElementById('prof-email').textContent = state.user.email;
+      document.getElementById('prof-name').textContent = state.user.name || 'Customer';
+      document.getElementById('prof-email').textContent = state.user.email || 'Not signed in';
       document.getElementById('prof-tier').textContent = state.user.tier;
       document.getElementById('prof-orders').textContent = myOrders.length;
       document.getElementById('prof-spent').textContent = `रू ${spent}`;
-      document.getElementById('prof-name-input').value = state.user.name;
+      document.getElementById('prof-name-input').value = state.user.name || '';
     }
-    function saveProfileName() {
+    async function saveProfileName() {
       const v = document.getElementById('prof-name-input').value.trim();
       if (!v) return;
       state.user.name = v;
+      if (db && firebaseReady && state.user.uid) {
+        await db.ref('users/' + state.user.uid + '/name').set(v);
+      }
       saveState();
       renderProfile();
       toast('Name updated!', 'success');
@@ -3162,7 +1859,15 @@
     function uploadProfilePhoto(input) {
       const f = input.files && input.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = e => { state.user.avatar = e.target.result; saveState(); renderProfile(); toast('Profile photo updated!', 'success'); };
+      r.onload = async e => {
+        state.user.avatar = e.target.result;
+        if (db && firebaseReady && state.user.uid) {
+          await db.ref('users/' + state.user.uid + '/avatar').set(state.user.avatar);
+        }
+        saveState();
+        renderProfile();
+        toast('Profile photo updated!', 'success');
+      };
       r.readAsDataURL(f);
     }
 
@@ -3195,49 +1900,10 @@
       document.getElementById('banned-screen').classList.toggle('hidden', !state.user.banned);
       renderHome();
       initSnow();
+      initFirebaseSync();
       slideTimer = setInterval(() => moveSlide(1), 4500);
       setTimeout(() => document.getElementById('welcome-popup').classList.remove('hidden'), 500);
     };
   </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyDVAXWXn29n8KrGPxgYtRX-TamF7Y7MSD0",
-    authDomain: "trezxpanel.firebaseapp.com",
-    projectId: "trezxpanel",
-    storageBucket: "trezxpanel.firebasestorage.app",
-    messagingSenderId: "374607550998",
-    appId: "1:374607550998:web:5e80f92f05d2f1f282f337"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const provider = new GoogleAuthProvider();
-
-  window.simulatedGoogleLogin = async function () {
-    try {
-      const result = await signInWithPopup(auth, provider);
-      if (typeof state !== "undefined") {
-        state.user = state.user || {};
-        state.user.isLoggedIn = true;
-        state.user.email = result.user.email || "";
-        state.user.name = result.user.displayName || "";
-      }
-      if (typeof closeGoogleModal === "function") closeGoogleModal();
-      if (typeof saveState === "function") saveState();
-      if (typeof toast === "function") toast("Logged in with Google!", "success");
-      if (typeof pendingAuthFn === "function") {
-        const fn = pendingAuthFn;
-        pendingAuthFn = null;
-        fn();
-      }
-    } catch (err) {
-      console.error(err);
-      if (typeof toast === "function") toast("Google login failed.", "error");
-    }
-  };
-</script>
 </body>
 </html>
