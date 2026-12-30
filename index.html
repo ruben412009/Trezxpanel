@@ -1728,5 +1728,27 @@
       setTimeout(() => document.getElementById('welcome-popup').classList.remove('hidden'), 500);
     };
   </script>
+<script>
+  // Stop any broken redirect to /auth/google
+  document.querySelectorAll('a[href*="/auth/google"], button').forEach((el) => {
+    const text = (el.textContent || "").toLowerCase();
+    const isGoogleBtn =
+      el.id === "googleBtn" ||
+      (el.getAttribute("href") || "").includes("/auth/google") ||
+      text.includes("google");
+
+    if (isGoogleBtn) {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (typeof openPanel === "function") {
+          openPanel();
+        } else {
+          const modal = document.getElementById("loginModal");
+          if (modal) modal.style.display = "block";
+        }
+      });
+    }
+  });
+</script>
 </body>
 </html>
