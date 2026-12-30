@@ -3,120 +3,259 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TREZX PANEL OFFICIAL — Digital Store</title>
+  <title>TREZ PANEL OFFICIAL — DIGITAL STORE</title>
   <style>
     :root {
-      --bg: #f4f7fb; --card: #ffffff; --surface: #f8fafc; --text: #0f172a;
-      --muted: #64748b; --border: #e2e8f0; --primary: #2563eb;
-      --green: #16a34a; --green-bg: #dcfce7; --red: #dc2626; --red-bg: #fee2e2;
-      --yellow: #d97706; --yellow-bg: #fef3c7; --blue-bg: #dbeafe;
-      --nav-bg: rgba(255,255,255,0.95); --shadow: 0 6px 20px rgba(15,23,42,0.06);
+      --bg-grad: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 45%, #ffffff 100%);
+      --glass-bg: rgba(255, 255, 255, 0.85);
+      --glass-card: rgba(255, 255, 255, 0.94);
+      --border: rgba(186, 230, 253, 0.9);
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-2: #0ea5e9;
+      --accent-soft: #e0f2fe;
+      --input-bg: #ffffff;
+      --shadow: 0 8px 24px rgba(14, 165, 233, 0.12);
+      --green: #10b981;
+      --green-soft: #d1fae5;
+      --pink: #ec4899;
+      --pink-soft: #fce7f3;
+      --purple: #8b5cf6;
+      --purple-soft: #ede9fe;
+      --yellow: #f59e0b;
+      --yellow-soft: #fef3c7;
+      --danger: #ef4444;
+      --danger-soft: #fee2e2;
     }
     body.dark {
-      --bg: #070b14; --card: #111827; --surface: #1e293b; --text: #f8fafc;
-      --muted: #94a3b8; --border: #1f2937; --nav-bg: rgba(17,24,39,0.96);
-      --shadow: 0 10px 28px rgba(0,0,0,0.45);
+      --bg-grad: linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #1e293b 100%);
+      --glass-bg: rgba(15, 23, 42, 0.88);
+      --glass-card: rgba(30, 41, 59, 0.94);
+      --border: rgba(56, 189, 248, 0.24);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --input-bg: #0f172a;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      --green-soft: rgba(16, 185, 129, 0.2);
+      --pink-soft: rgba(236, 72, 153, 0.2);
+      --purple-soft: rgba(139, 92, 246, 0.2);
+      --yellow-soft: rgba(245, 158, 11, 0.2);
+      --danger-soft: rgba(239, 68, 68, 0.22);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui,-apple-system,sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 96px; overflow-x: hidden; }
-    .wrap { max-width: 490px; margin: 0 auto; }
-
-    header {
-      position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; padding: 11px 14px; background: var(--nav-bg); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
+      background: var(--bg-grad); color: var(--text); min-height: 100vh; overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent; transition: background 0.25s ease, color 0.25s ease;
     }
+    svg { display: inline-block; flex-shrink: 0; max-width: 100%; max-height: 100%; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease; }
+    button:active { transform: scale(0.97); }
+    .hidden { display: none !important; }
+    #snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .app-shell { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; min-height: 100vh; padding-bottom: 90px; }
+    .glass { background: var(--glass-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .card { background: var(--glass-card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); }
+    .header { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
-    .brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); background: #e2e8f0; flex-shrink: 0; }
-    .brand-title { font-size: 15px; font-weight: 900; background: linear-gradient(135deg,#2563eb,#0ea5e9,#ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .hdr-btns { display: flex; gap: 6px; flex-shrink: 0; }
-    .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; }
-    .dot { position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #ec4899; }
+    .brand-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-2); flex-shrink: 0; background: #e2e8f0; }
+    .brand-title { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 9.5px; font-weight: 700; letter-spacing: 1px; color: var(--accent); text-transform: uppercase; margin-top: 1px; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn { position: relative; width: 36px; height: 36px; border-radius: 50%; background: var(--accent-soft); color: var(--text); display: flex; align-items: center; justify-content: center; }
+    .notif-dot { position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); border: 1.5px solid var(--glass-card); }
+    .main { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .carousel { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); background: #0f172a; aspect-ratio: 16 / 8; }
+    .carousel-track { display: flex; height: 100%; transition: transform 0.35s ease; }
+    .carousel-slide { min-width: 100%; height: 100%; object-fit: cover; display: block; }
+    .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background: rgba(15, 23, 42, 0.55); color: #fff; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .carousel-btn.prev { left: 8px; } .carousel-btn.next { right: 8px; }
+    .carousel-dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; }
+    .carousel-dot { width: 7px; height: 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.5); }
+    .carousel-dot.active { width: 18px; background: #38bdf8; }
+    .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .social-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; text-decoration: none; color: inherit; font-size: 12px; }
+    .social-icon { width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .social-wa .social-icon { background: #22c55e; color: #fff; }
+    .social-tt .social-icon { background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .social-title { font-weight: 800; font-size: 12px; }
+    .social-sub { font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; display: inline-block; }
+    .cat-scroll { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    .cat-pill { padding: 7px 14px; border-radius: 99px; font-size: 11px; font-weight: 700; white-space: nowrap; flex-shrink: 0; background: var(--glass-card); border: 1px solid var(--border); color: var(--text); }
+    .cat-pill.active { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; border-color: transparent; }
+    .search-wrap { position: relative; }
+    .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+    .input { width: 100%; padding: 10px 12px; border-radius: 13px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 12.5px; outline: none; }
+    .search-input { padding-left: 36px; border-radius: 15px; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 99px; font-size: 9px; font-weight: 800; text-transform: uppercase; }
+    .b-green { background: var(--green-soft); color: #059669; }
+    .b-yellow { background: var(--yellow-soft); color: #b45309; }
+    .b-pink { background: var(--pink-soft); color: #be185d; }
+    .b-purple { background: var(--purple-soft); color: #6d28d9; }
+    .b-blue { background: var(--accent-soft); color: var(--accent); }
+    .b-red { background: var(--danger-soft); color: #b91c1c; }
+    .prod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .prod-card { overflow: hidden; display: flex; flex-direction: column; }
+    .prod-img-wrap { position: relative; aspect-ratio: 1 / 1; background: #0f172a; overflow: hidden; }
+    .prod-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prod-badge { position: absolute; top: 7px; right: 7px; }
+    .prod-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .prod-name { font-size: 12.5px; font-weight: 800; }
+    .prod-price { font-size: 11.5px; color: var(--text-muted); }
+    .prod-price strong { color: var(--accent); font-size: 13.5px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 12px; font-size: 12px; font-weight: 800; }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
+    .btn-green { background: #10b981; color: #fff; }
+    .btn-soft { background: var(--accent-soft); color: var(--accent); }
+    .btn-outline { background: var(--input-bg); color: var(--text); border: 1px solid var(--border); }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 6px 10px; font-size: 10.5px; border-radius: 9px; }
+    .bottom-nav { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); width: calc(100% - 22px); max-width: 458px; z-index: 40; display: flex; justify-content: space-around; padding: 7px 6px; border-radius: 99px; background: var(--glass-bg); backdrop-filter: blur(16px); border: 1px solid var(--border); }
+    .nav-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 14px; border-radius: 99px; font-size: 10px; font-weight: 700; color: var(--text-muted); }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
+    .overlay { position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.62); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
+    .modal { position: relative; width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto; padding: 18px; border-radius: 22px; display: flex; flex-direction: column; gap: 11px; }
+    .modal-close { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--text); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .drawer-overlay { position: fixed; inset: 0; z-index: 75; background: rgba(2, 6, 23, 0.42); }
+    .drawer { position: fixed; top: 62px; right: max(12px, calc(50% - 228px)); z-index: 76; width: 278px; padding: 14px; border-radius: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .drawer-hero { border-radius: 15px; padding: 13px; background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; display: flex; flex-direction: column; gap: 6px; }
+    .drawer-item { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; text-align: left; color: var(--text); }
+    .drawer-item:hover { background: var(--accent-soft); }
+    .var-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .var-card { padding: 10px; border-radius: 13px; border: 1.5px solid var(--border); background: var(--input-bg); text-align: left; display: flex; flex-direction: column; gap: 4px; }
+    .var-card.selected { border-color: var(--accent-2); background: var(--accent-soft); }
+    .detail-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .detail-tab { padding: 7px 6px; border-radius: 10px; font-size: 11px; font-weight: 800; background: var(--input-bg); border: 1px solid var(--border); text-align: center; }
+    .detail-tab.active { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; border-color: transparent; }
+    .detail-panel { padding: 11px 12px; border-radius: 13px; background: var(--accent-soft); border: 1px solid var(--border); font-size: 12px; line-height: 1.5; white-space: pre-line; }
+    .video-box { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #0f172a; }
+    .video-frame { width: 100%; aspect-ratio: 16 / 9; display: block; border: none; }
+    .video-fallback { padding: 18px 14px; text-align: center; color: #cbd5e1; font-size: 11.5px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .pm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .pm-btn { padding: 8px 6px; border-radius: 11px; font-size: 11px; font-weight: 800; background: var(--input-bg); border: 1px solid var(--border); text-align: center; }
+    .pm-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
+    .wallet-hero { padding: 18px; border-radius: 20px; background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 65%, #7c3aed 100%); color: #fff; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .col { display: flex; flex-direction: column; gap: 6px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .p-12 { padding: 12px; } .p-14 { padding: 14px; }
+    .sec-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+    .text-xs { font-size: 11.5px; } .text-sm { font-size: 13px; } .text-muted { color: var(--text-muted); }
+    .font-bold { font-weight: 700; } .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .qr-img { width: 165px; height: 165px; object-fit: contain; border-radius: 14px; background: #fff; padding: 6px; border: 1px solid var(--border); margin: 0 auto; display: block; }
+    #toast-wrap { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); z-index: 120; display: flex; flex-direction: column; gap: 6px; width: calc(100% - 32px); max-width: 360px; pointer-events: none; }
+    .toast { padding: 10px 14px; border-radius: 14px; font-size: 12px; font-weight: 700; color: #fff; text-align: center; background: #0f172a; }
+    .toast.ok { background: #10b981; } .toast.err { background: #ef4444; } .toast.info { background: #0284c7; }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+  <div id="toast-wrap"></div>
 
-    .slider-wrap { margin: 12px 14px 10px; border-radius: 20px; overflow: hidden; aspect-ratio: 4/3; min-height: 220px; background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow); position: relative; }
-    .slides { display: flex; height: 100%; transition: transform 0.45s ease; }
-    .slide { min-width: 100%; height: 100%; }
-    .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .slider-empty { height: 100%; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; font-weight: 700; padding: 16px; text-align: center; }
+  <div id="banned-screen" class="hidden overlay" style="z-index:200;background:#0f172a;">
+    <div class="card modal" style="text-align:center;align-items:center;">
+      <div style="font-size:40px;">🚫</div>
+      <h2 style="font-size:18px;font-weight:800;color:#ef4444;">Access Blocked</h2>
+      <p class="text-xs text-muted">Your account or device has been restricted.</p>
+    </div>
+  </div>
 
-    .ticker { margin: 0 14px 10px; padding: 10px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; overflow: hidden; box-shadow: var(--shadow); }
-    .ticker-track { overflow: hidden; white-space: nowrap; flex: 1; }
-    .ticker-txt { display: inline-block; padding-left: 100%; font-size: 12.5px; font-weight: 700; color: var(--primary); animation: tick 16s linear infinite; }
-    @keyframes tick { 0% { transform: translateX(0); } 100% { transform: translateX(-200%); } }
+  <div class="app-shell">
+    <header class="header glass">
+      <div class="brand" onclick="switchView('home')">
+        <img id="hdr-avatar" class="brand-avatar" src="" alt="TREZ" />
+        <div class="brand-text">
+          <div class="brand-title">TREZ PANEL OFFICIAL</div>
+          <div class="brand-sub">DIGITAL STORE</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="toggleDarkMode()" title="Dark Mode">
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/></svg>
+        </button>
+        <button class="icon-btn" onclick="toast('Manual key delivery active!','info')" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="icon-btn" onclick="toggleDrawer(true)" title="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        </button>
+      </div>
+    </header>
 
-    .social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 14px 14px; }
-    .social-card { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
-    .social-card strong { display: block; font-size: 13px; font-weight: 800; }
-    .social-card span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+    <main class="main">
+      <section id="view-home" class="col" style="gap:13px;">
+        <div class="carousel">
+          <div id="carousel-track" class="carousel-track"></div>
+          <button class="carousel-btn prev" onclick="moveSlide(-1)">‹</button>
+          <button class="carousel-btn next" onclick="moveSlide(1)">›</button>
+          <div id="carousel-dots" class="carousel-dots"></div>
+        </div>
 
-    .sec { padding: 0 14px 8px; display: flex; align-items: center; gap: 8px; }
-    .sec i { width: 4px; height: 16px; border-radius: 4px; background: var(--primary); display: block; }
-    .sec h2 { font-size: 15px; font-weight: 800; }
+        <div class="social-grid">
+          <a id="link-wa" href="#" target="_blank" rel="noopener" class="card social-card social-wa">
+            <div class="social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.78 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.47-8.42z"/></svg>
+            </div>
+            <div><div class="social-title">WhatsApp</div><div class="social-sub"><span class="live-dot"></span> Chat with us</div></div>
+          </a>
+          <a id="link-tt" href="#" target="_blank" rel="noopener" class="card social-card social-tt">
+            <div class="social-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64v-2.9a6.34 6.34 0 1 0 5.45 6.26V8.73a8.26 8.26 0 0 0 4.84 1.56V6.84a4.85 4.85 0 0 1-1.07-.15z"/></svg>
+            </div>
+            <div><div class="social-title">TikTok</div><div class="social-sub"><span class="live-dot"></span> Follow us</div></div>
+          </a>
+        </div>
 
-    .cats { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 14px 12px; }
-    .cat { padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer; }
-    .cat.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        <div id="cat-pills" class="cat-scroll"></div>
+        <div class="search-wrap">
+          <input id="home-search" class="input search-input" type="text" placeholder="Search panels or products..." oninput="renderProducts()" />
+        </div>
+        <div class="row-between">
+          <h2 id="grid-heading" style="font-size:13px;font-weight:800;text-transform:uppercase;">All Panels</h2>
+          <span id="grid-count" class="badge b-blue">0 Items</span>
+        </div>
+        <div id="prod-grid" class="prod-grid"></div>
+      </section>
 
-    .search-box { padding: 0 14px 14px; }
-    .search-box input { width: 100%; padding: 12px 15px; border-radius: 16px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13.5px; box-shadow: var(--shadow); }
+      <section id="view-wallet" class="hidden col" style="gap:13px;">
+        <div class="wallet-hero">
+          <div class="text-xs" style="opacity:.88;">Available Wallet Balance</div>
+          <div id="wallet-balance" style="font-size:30px;font-weight:800;margin:4px 0 12px;">रू 0.00</div>
+          <button class="btn btn-block" style="background:#fff;color:#0369a1;" onclick="openAddFundsModal()">+ Add Funds</button>
+        </div>
+        <div id="wallet-tx-list" class="col" style="gap:9px;"></div>
+      </section>
 
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; padding: 0 14px; }
-    .p-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); cursor: pointer; }
-    .p-card img { width: 100%; height: 126px; object-fit: cover; display: block; background: var(--surface); }
-    .p-body { padding: 10px; }
-    .p-title { font-size: 13px; font-weight: 800; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .now { font-size: 13px; font-weight: 900; color: var(--primary); }
-    .old { font-size: 11px; color: var(--muted); text-decoration: line-through; }
-    .pill { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; }
-    .ok { background: var(--green-bg); color: var(--green); }
-    .out { background: var(--red-bg); color: var(--red); }
-    .mnt { background: var(--yellow-bg); color: var(--yellow); }
-    .off { background: var(--primary); color: #fff; }
+      <section id="view-codes" class="hidden col" style="gap:12px;">
+        <div class="row-between"><h2 style="font-size:17px;font-weight:800;">My Codes</h2><span id="codes-count" class="badge b-purple">0 Keys</span></div>
+        <div id="codes-list" class="col" style="gap:10px;"></div>
+      </section>
 
-    .view { display: none; padding: 14px; }
-    .view.active { display: block; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow); }
+      <section id="view-transactions" class="hidden col" style="gap:12px;">
+        <div class="row-between"><h2 style="font-size:17px;font-weight:800;">My Transactions</h2><span id="tx-count" class="badge b-blue">0 Total</span></div>
+        <div id="tx-list" class="col" style="gap:9px;"></div>
+      </section>
 
-    .wallet-hero { background: linear-gradient(135deg,#0284c7,#2563eb); color: #fff; border-radius: 20px; padding: 18px; margin-bottom: 12px; }
-    .wallet-hero .amt { font-size: 30px; font-weight: 900; margin: 4px 0 12px; }
-    .amt-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 8px 0 12px; }
-    .amt-pill { padding: 9px; border-radius: 12px; border: 1px solid var(--green); background: var(--green-bg); color: var(--green); font-weight: 800; font-size: 12px; text-align: center; cursor: pointer; }
-
-    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 9px; }
-    input, select { width: 100%; padding: 11px 12px; margin-top: 4px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; }
-    .btn { width: 100%; padding: 12px; border: none; border-radius: 13px; margin-top: 9px; background: var(--primary); color: #fff; font-weight: 800; font-size: 13.5px; cursor: pointer; }
-    .btn-green { background: var(--green); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-
-    .var-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 12px; }
-    .var-card { padding: 10px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--card); cursor: pointer; }
-    .var-card.active { border-color: var(--primary); background: rgba(37,99,235,0.07); }
-
-    .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 8px; }
-    .tab { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
-    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .qr-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; }
-    .qr-slide { min-width: 100%; scroll-snap-align: start; text-align: center; }
-    .qr-slide img { width: 195px; height: 195px; object-fit: contain; border-radius: 14px; border: 1px solid var(--border); background: #fff; }
-
-    .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 50; display: none; }
-    .drawer-bg.show { display: block; }
-    .drawer { position: fixed; top: 0; right: -310px; width: 295px; height: 100%; background: var(--card); z-index: 60; transition: right 0.25s; overflow-y: auto; }
-    .drawer.show { right: 0; }
-    .drawer-top { background: #111827; color: #fff; padding: 18px 16px; }
-    .drawer-menu { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .d-btn { width: 100%; text-align: left; padding: 12px; border-radius: 13px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 800; cursor: pointer; }
-
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 70; display: none; align-items: center; justify-content: center; padding: 14px; }
-    .modal-bg.show { display: flex; }
-    .modal { width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; background: var(--card); color: var(--text); border-radius: 24px; padding: 18px; border: 1px solid var(--border); }
-    .welcome-modal { padding: 24px 20px; text-align: center; }
-
-    .nav-wrap { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 466px; z-index: 35; }
-    .nav { display: grid; grid-template-columns: repeat(4,1fr); background: var(--nav-bg); backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 99px; padding: 5px; box-shadow: 0 10px 28px rgba(15,23,42,0.14); }
-    .nav button { padding: 8px 4px; border: none; border-radius: 99px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; }
+      <section id="view-profile" class="hidden col" style="gap:13px;">
+        <div class="card p-14 col" style="align-items:center;text-align:center;gap:10px;">
+          <img id="prof-avatar" src="" style="width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid var(--accent-2);" />
+          <div class="row" style="justify-content:center;flex-wrap:wrap;">
+            <span id="prof-name" style="font-size:16px;font-weight:800;">Customer</span>
+            <span id="prof-tier" class="badge b-purple">Regular</span>
+          </div>
+          <div id="prof-email" class="text-xs text-muted"></div>
+          <div class="grid-2" style="width:100%;">
+            <div class="card p-12"><div class="text-xs text-muted">Orders</div><div id="pro{ padding: 8px 4px; border: none; border-radius: 99px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; }
     .nav button.active { background: var(--blue-bg); color: var(--primary); }
 
     .chat-box { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
