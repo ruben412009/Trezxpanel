@@ -1088,10 +1088,10 @@
       <!-- QR + Direct Gallery Screenshot Upload -->
       <div id="buy-qr-area" class="card p-12 col" style="box-shadow: none; align-items: center; text-align: center; gap: 8px;">
         <img id="buy-qr-img" class="qr-img" src="" alt="Payment QR" />
-        <label class="btn btn-soft btn-block" style="cursor: pointer;">
-          <input id="buy-proof-input" type="file" accept="image/*" capture="environment" class="hidden" onchange="previewProofUpload(this, 'buy')" />
-          📷 Upload Screenshot (Gallery)
-        </label>
+      <label class="btn btn-soft btn-block" style="cursor: pointer;">
+  <input id="buy-proof-input" type="file" accept="image/*" class="hidden" onchange="previewProofUpload(this, 'buy')" />
+  📷 Upload Screenshot (Gallery)
+</label>
         <img id="buy-proof-prev" class="hidden" style="max-height: 110px; border-radius: 10px; object-fit: contain;" />
       </div>
 
@@ -1110,10 +1110,10 @@
         <button type="button" class="pm-btn" id="fm-btn-bank" onclick="selectFundsMethod('Bank QR')">Bank QR</button>
       </div>
       <img id="funds-qr-img" class="qr-img" src="" alt="QR" />
-      <label class="btn btn-soft btn-block" style="cursor: pointer;">
-        <input id="funds-proof-input" type="file" accept="image/*" capture="environment" class="hidden" onchange="previewProofUpload(this, 'funds')" />
-        📷 Upload Screenshot (Gallery)
-      </label>
+      <<label class="btn btn-soft btn-block" style="cursor: pointer;">
+  <input id="funds-proof-input" type="file" accept="image/*" class="hidden" onchange="previewProofUpload(this, 'funds')" />
+  📷 Upload Screenshot (Gallery)
+</label>
       <img id="funds-proof-prev" class="hidden" style="max-height: 100px; border-radius: 10px; margin: 0 auto;" />
       <button type="button" class="btn btn-green btn-block" onclick="submitAddFunds()">Submit Add Funds</button>
     </div>
