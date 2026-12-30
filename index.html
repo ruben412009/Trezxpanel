@@ -3,382 +3,290 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TREZ PANEL OFFICIAL — DIGITAL STORE</title>
+  <title>TREZX PANEL OFFICIAL — Digital Store</title>
   <style>
-    /* =====================================================================
-       PURE EMBEDDED CSS — ZERO EXTERNAL DEPENDENCIES
-       Light-Blue & White Translucent Glassmorphism + Full Dark Mode
-    ===================================================================== */
     :root {
-      --bg-grad: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 45%, #ffffff 100%);
-      --glass-bg: rgba(255, 255, 255, 0.85);
-      --glass-card: rgba(255, 255, 255, 0.94);
-      --border: rgba(186, 230, 253, 0.9);
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --accent: #0284c7;
-      --accent-2: #0ea5e9;
-      --accent-soft: #e0f2fe;
-      --input-bg: #ffffff;
-      --shadow: 0 8px 24px rgba(14, 165, 233, 0.12);
-      --green: #10b981;
-      --green-soft: #d1fae5;
-      --pink: #ec4899;
-      --pink-soft: #fce7f3;
-      --purple: #8b5cf6;
-      --purple-soft: #ede9fe;
-      --yellow: #f59e0b;
-      --yellow-soft: #fef3c7;
-      --danger: #ef4444;
-      --danger-soft: #fee2e2;
+      --bg: #f4f7fb; --card: #ffffff; --surface: #f8fafc; --text: #0f172a;
+      --muted: #64748b; --border: #e2e8f0; --primary: #2563eb;
+      --green: #16a34a; --green-bg: #dcfce7; --red: #dc2626; --red-bg: #fee2e2;
+      --yellow: #d97706; --yellow-bg: #fef3c7; --blue-bg: #dbeafe;
+      --nav-bg: rgba(255,255,255,0.95); --shadow: 0 6px 20px rgba(15,23,42,0.06);
     }
-
     body.dark {
-      --bg-grad: linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #1e293b 100%);
-      --glass-bg: rgba(15, 23, 42, 0.88);
-      --glass-card: rgba(30, 41, 59, 0.94);
-      --border: rgba(56, 189, 248, 0.24);
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #0ea5e9;
-      --accent-soft: rgba(56, 189, 248, 0.16);
-      --input-bg: #0f172a;
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-      --green-soft: rgba(16, 185, 129, 0.2);
-      --pink-soft: rgba(236, 72, 153, 0.2);
-      --purple-soft: rgba(139, 92, 246, 0.2);
-      --yellow-soft: rgba(245, 158, 11, 0.2);
-      --danger-soft: rgba(239, 68, 68, 0.22);
+      --bg: #070b14; --card: #111827; --surface: #1e293b; --text: #f8fafc;
+      --muted: #94a3b8; --border: #1f2937; --nav-bg: rgba(17,24,39,0.96);
+      --shadow: 0 10px 28px rgba(0,0,0,0.45);
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui,-apple-system,sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 96px; overflow-x: hidden; }
+    .wrap { max-width: 490px; margin: 0 auto; }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    header {
+      position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 11px 14px; background: var(--nav-bg); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
     }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
+    .brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); background: #e2e8f0; flex-shrink: 0; }
+    .brand-title { font-size: 15px; font-weight: 900; background: linear-gradient(135deg,#2563eb,#0ea5e9,#ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .hdr-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; }
+    .dot { position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #ec4899; }
 
-    html, body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
-      background: var(--bg-grad);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
+    .slider-wrap { margin: 12px 14px 10px; border-radius: 20px; overflow: hidden; aspect-ratio: 4/3; min-height: 220px; background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow); position: relative; }
+    .slides { display: flex; height: 100%; transition: transform 0.45s ease; }
+    .slide { min-width: 100%; height: 100%; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slider-empty { height: 100%; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; font-weight: 700; padding: 16px; text-align: center; }
 
-    svg {
-      display: inline-block;
-      flex-shrink: 0;
-      max-width: 100%;
-      max-height: 100%;
-    }
+    .ticker { margin: 0 14px 10px; padding: 10px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; overflow: hidden; box-shadow: var(--shadow); }
+    .ticker-track { overflow: hidden; white-space: nowrap; flex: 1; }
+    .ticker-txt { display: inline-block; padding-left: 100%; font-size: 12.5px; font-weight: 700; color: var(--primary); animation: tick 16s linear infinite; }
+    @keyframes tick { 0% { transform: translateX(0); } 100% { transform: translateX(-200%); } }
 
-    button, input, textarea, select {
-      font-family: inherit;
-      color: inherit;
-    }
+    .social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 14px 14px; }
+    .social-card { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .social-card strong { display: block; font-size: 13px; font-weight: 800; }
+    .social-card span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
 
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
-    }
-    button:active { transform: scale(0.97); }
+    .sec { padding: 0 14px 8px; display: flex; align-items: center; gap: 8px; }
+    .sec i { width: 4px; height: 16px; border-radius: 4px; background: var(--primary); display: block; }
+    .sec h2 { font-size: 15px; font-weight: 800; }
 
-    .hidden { display: none !important; }
+    .cats { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 14px 12px; }
+    .cat { padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer; }
+    .cat.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Snowfall Canvas */
-    #snow-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
+    .search-box { padding: 0 14px 14px; }
+    .search-box input { width: 100%; padding: 12px 15px; border-radius: 16px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13.5px; box-shadow: var(--shadow); }
 
-    /* App Container */
-    .app-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      padding-bottom: 90px;
-    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; padding: 0 14px; }
+    .p-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); cursor: pointer; }
+    .p-card img { width: 100%; height: 126px; object-fit: cover; display: block; background: var(--surface); }
+    .p-body { padding: 10px; }
+    .p-title { font-size: 13px; font-weight: 800; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .now { font-size: 13px; font-weight: 900; color: var(--primary); }
+    .old { font-size: 11px; color: var(--muted); text-decoration: line-through; }
+    .pill { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; }
+    .ok { background: var(--green-bg); color: var(--green); }
+    .out { background: var(--red-bg); color: var(--red); }
+    .mnt { background: var(--yellow-bg); color: var(--yellow); }
+    .off { background: var(--primary); color: #fff; }
 
-    /* Glass Surfaces */
-    .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .card {
-      background: var(--glass-card);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-    }
+    .view { display: none; padding: 14px; }
+    .view.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow); }
 
-    /* Header */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      gap: 10px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      cursor: pointer;
-    }
-    .brand-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--accent-2);
-      flex-shrink: 0;
-    }
-    .brand-text { min-width: 0; }
-    .brand-title {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-sub {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-top: 1px;
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .icon-btn {
-      position: relative;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .notif-dot {
-      position: absolute;
-      top: 7px;
-      right: 7px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--pink);
-      border: 1.5px solid var(--glass-card);
-    }
+    .wallet-hero { background: linear-gradient(135deg,#0284c7,#2563eb); color: #fff; border-radius: 20px; padding: 18px; margin-bottom: 12px; }
+    .wallet-hero .amt { font-size: 30px; font-weight: 900; margin: 4px 0 12px; }
+    .amt-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 8px 0 12px; }
+    .amt-pill { padding: 9px; border-radius: 12px; border: 1px solid var(--green); background: var(--green-bg); color: var(--green); font-weight: 800; font-size: 12px; text-align: center; cursor: pointer; }
 
-    /* Main Content */
-    .main {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 9px; }
+    input, select { width: 100%; padding: 11px 12px; margin-top: 4px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 13px; margin-top: 9px; background: var(--primary); color: #fff; font-weight: 800; font-size: 13.5px; cursor: pointer; }
+    .btn-green { background: var(--green); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
 
-    /* Banner Carousel */
-    .carousel {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      background: #0f172a;
-      aspect-ratio: 16 / 8;
-    }
-    .carousel-track {
-      display: flex;
-      height: 100%;
-      transition: transform 0.35s ease;
-    }
-    .carousel-slide {
-      min-width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.55);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .carousel-btn.prev { left: 8px; }
-    .carousel-btn.next { right: 8px; }
-    .carousel-dots {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 5px;
-    }
-    .carousel-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.5);
-      transition: width 0.2s ease, background 0.2s ease;
-    }
-    .carousel-dot.active {
-      width: 18px;
-      background: #38bdf8;
-    }
+    .var-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 12px; }
+    .var-card { padding: 10px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--card); cursor: pointer; }
+    .var-card.active { border-color: var(--primary); background: rgba(37,99,235,0.07); }
 
-    /* Social Cards (WhatsApp & TikTok) */
-    .social-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .social-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 16px;
-      text-decoration: none;
-      color: inherit;
-      font-size: 12px;
-    }
-    .social-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .social-wa .social-icon { background: #22c55e; color: #fff; }
-    .social-tt .social-icon { background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
-    .social-title { font-weight: 800; font-size: 12px; }
-    .social-sub { font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
-    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; display: inline-block; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 8px; }
+    .tab { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Category Pills */
-    .cat-scroll {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .cat-scroll::-webkit-scrollbar { display: none; }
-    .cat-pill {
-      padding: 7px 14px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-      background: var(--glass-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .cat-pill.active {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
-    }
+    .qr-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; }
+    .qr-slide { min-width: 100%; scroll-snap-align: start; text-align: center; }
+    .qr-slide img { width: 195px; height: 195px; object-fit: contain; border-radius: 14px; border: 1px solid var(--border); background: #fff; }
 
-    /* Search & Inputs */
-    .search-wrap { position: relative; }
-    .search-wrap svg {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-    }
-    .input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 12.5px;
-      outline: none;
-    }
-    .input:focus {
-      border-color: var(--accent-2);
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
-    }
-    .search-input { padding-left: 36px; border-radius: 15px; }
+    .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 50; display: none; }
+    .drawer-bg.show { display: block; }
+    .drawer { position: fixed; top: 0; right: -310px; width: 295px; height: 100%; background: var(--card); z-index: 60; transition: right 0.25s; overflow-y: auto; }
+    .drawer.show { right: 0; }
+    .drawer-top { background: #111827; color: #fff; padding: 18px 16px; }
+    .drawer-menu { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .d-btn { width: 100%; text-align: left; padding: 12px; border-radius: 13px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 800; cursor: pointer; }
 
-    /* Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 99px;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      text-transform: uppercase;
-    }
-    .b-green { background: var(--green-soft); color: #059669; }
-    .b-yellow { background: var(--yellow-soft); color: #b45309; }
-    .b-pink { background: var(--pink-soft); color: #be185d; }
-    .b-purple { background: var(--purple-soft); color: #6d28d9; }
-    .b-blue { background: var(--accent-soft); color: var(--accent); }
-    .b-red { background: var(--danger-soft); color: #b91c1c; }
-    body.dark .b-green { color: #34d399; }
-    body.dark .b-yellow { color: #fbbf24; }
-    body.dark .b-pink { color: #f472b6; }
-    body.dark .b-purple { color: #c4b5fd; }
-    body.dark .b-red { color: #f87171; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 70; display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-bg.show { display: flex; }
+    .modal { width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; background: var(--card); color: var(--text); border-radius: 24px; padding: 18px; border: 1px solid var(--border); }
+    .welcome-modal { padding: 24px 20px; text-align: center; }
 
-    /* Product Grid */
-    .prod-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 11px;
-    }
-    .prod-card {
-      overflow: hidden;
-      display: flex;
+    .nav-wrap { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 466px; z-index: 35; }
+    .nav { display: grid; grid-template-columns: repeat(4,1fr); background: var(--nav-bg); backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 99px; padding: 5px; box-shadow: 0 10px 28px rgba(15,23,42,0.14); }
+    .nav button { padding: 8px 4px; border: none; border-radius: 99px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; }
+    .nav button.active { background: var(--blue-bg); color: var(--primary); }
+
+    .chat-box { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .msg { padding: 9px 12px; border-radius: 14px; font-size: 12.5px; max-width: 82%; }
+    .msg.user { align-self: flex-end; background: var(--primary); color: #fff; }
+    .msg.admin { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); }
+
+    #ban-screen { position: fixed; inset: 0; z-index: 200; background: #090d16; color: #fff; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+    #ban-screen.show { display: flex; }
+    #toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 9px 18px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 160; display: none; }
+  </style>
+</head>
+<body>
+  <div id="ban-screen">
+    <div>
+      <h2 style="color:#ef4444;margin-bottom:8px;">ACCESS BANNED</h2>
+      <p style="font-size:13px;opacity:0.85;">This device/account is permanently banned by Admin.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand" onclick="switchView('home')">
+        <img id="hdr-logo" src="" alt="Profile" />
+        <div style="min-width:0;">
+          <div class="brand-title">TREZX PANEL OFFICIAL</div>
+          <div class="brand-sub">Digital Store</div>
+        </div>
+      </div>
+      <div class="hdr-btns">
+        <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+        <button class="icon-btn" onclick="toast('Manual key delivery active!')">🔔<span class="dot"></span></button>
+        <button class="icon-btn" onclick="toggleDrawer(true)">⋮</button>
+      </div>
+    </header>
+
+    <!-- HOME (No login required to browse) -->
+    <div id="view-home" class="view active" style="padding:0;">
+      <div class="slider-wrap">
+        <div class="slides" id="slides"></div>
+        <div class="slider-empty" id="slides-empty">Admin will upload banners from Admin Panel.</div>
+      </div>
+
+      <div class="ticker">
+        <span>📢</span>
+        <div class="ticker-track"><span class="ticker-txt" id="ticker-txt">Welcome to TREZX PANEL OFFICIAL • Manual Key Delivery</span></div>
+      </div>
+
+      <div class="social-row">
+        <a class="social-card" id="wa-link" href="https://wa.me/" target="_blank">
+          <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#25D366"/><path fill="#fff" d="M23.5 8.5A10.5 10.5 0 0 0 6.9 21.1L5.5 26.5l5.5-1.4A10.5 10.5 0 1 0 23.5 8.5zm-7.5 16a8.6 8.6 0 0 1-4.4-1.2l-.3-.2-3.3.9.9-3.2-.2-.3a8.6 8.6 0 1 1 7.3 4zm4.7-6.4c-.3-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1a7 7 0 0 1-2-1.3 7.7 7.7 0 0 1-1.4-1.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.2-1.2 0-.1-.2-.2-.5-.3z"/></svg>
+          <div><strong>WhatsApp</strong><span>Tap to join our group</span></div>
+        </a>
+        <a class="social-card" id="tt-link" href="https://www.tiktok.com/" target="_blank">
+          <svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0f172a"/><path fill="#25F4EE" d="M21.8 11.4a4.4 4.4 0 0 1-2.6-2.5V8h-2.8v11.6a2.3 2.3 0 1 1-1.6-2.2v-2.9a5.1 5.1 0 1 0 4.4 5.1v-5.7a7.2 7.2 0 0 0 4.2 1.3v-2.8c-.6 0-1.1-.1-1.6-.6z"/><path fill="#FE2C55" d="M23.4 12.1v2.8a7.2 7.2 0 0 1-4.2-1.3v5.7a5.1 5.1 0 1 1-4.4-5.1v2.9a2.3 2.3 0 1 0 1.6 2.2V10.6h2.8v.9a4.4 4.4 0 0 0 2.6 2.5c.5.3 1 .5 1.6.5z"/></svg>
+          <div><strong>TikTok</strong><span>Follow on TikTok</span></div>
+        </a>
+      </div>
+
+      <div class="sec"><i></i><h2>Categories</h2></div>
+      <div class="cats" id="cats"></div>
+
+      <div class="search-box">
+        <input id="search-inp" type="text" placeholder="🔍 Search panels..." oninput="renderPanels()" />
+      </div>
+
+      <div class="sec"><i></i><h2>Panels</h2></div>
+      <div class="grid" id="panels"></div>
+    </div>
+
+    <!-- WALLET -->
+    <div id="view-wallet" class="view">
+      <div class="wallet-hero">
+        <div style="font-size:12px;opacity:.9;">Available Balance</div>
+        <div class="amt" id="wallet-bal">Rs. 0</div>
+        <button class="btn" style="background:#fff;color:#0284c7;margin:0;" onclick="document.getElementById('topup-amt').focus()">+ Add Funds</button>
+      </div>
+      <div class="card">
+        <h3 style="font-size:14px;font-weight:800;">Add Funds (Manual Verification)</h3>
+        <div class="amt-grid">
+          <div class="amt-pill" onclick="setAmt(100)">Rs. 100</div>
+          <div class="amt-pill" onclick="setAmt(250)">Rs. 250</div>
+          <div class="amt-pill" onclick="setAmt(500)">Rs. 500</div>
+          <div class="amt-pill" onclick="setAmt(1000)">Rs. 1,000</div>
+          <div class="amt-pill" onclick="setAmt(2000)">Rs. 2,000</div>
+          <div class="amt-pill" onclick="setAmt(5000)">Rs. 5,000</div>
+        </div>
+        <label>Amount (Rs.)</label>
+        <input type="number" id="topup-amt" placeholder="Enter amount" />
+        <div class="tabs" style="margin-top:10px;">
+          <button class="tab active" onclick="slideQR('w-qr',0,this)">eSewa QR</button>
+          <button class="tab" onclick="slideQR('w-qr',1,this)">Bank QR</button>
+        </div>
+        <div class="qr-slider" id="w-qr">
+          <div class="qr-slide"><img id="w-esewa" src="" alt="eSewa" /></div>
+          <div class="qr-slide"><img id="w-bank" src="" alt="Bank" /></div>
+        </div>
+        <label>Payment Screenshot (Gallery)</label>
+        <input type="file" id="topup-ss" accept="image/*" />
+        <button class="btn btn-green" onclick="submitTopup()">Submit Request</button>
+      </div>
+      <div class="card">
+        <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;">My Transactions</h3>
+        <div id="tx-list"></div>
+      </div>
+    </div>
+
+    <!-- CODES -->
+    <div id="view-codes" class="view">
+      <div class="row" style="margin-bottom:10px;">
+        <h2 style="font-size:20px;font-weight:900;">My Codes</h2>
+        <span class="pill ok" id="codes-cnt">0</span>
+      </div>
+      <div id="codes-list"></div>
+    </div>
+
+    <!-- ME -->
+    <div id="view-me" class="view">
+      <div class="card" style="text-align:center;">
+        <img id="me-avatar" src="" style="width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid var(--primary);" />
+        <div style="font-weight:900;font-size:16px;margin-top:6px;" id="me-name">User</div>
+        <div style="font-size:12px;color:var(--muted);" id="me-email"></div>
+        <label style="text-align:left;">Profile Photo (Gallery)</label>
+        <input type="file" accept="image/*" onchange="updateAvatar(this)" />
+        <label style="text-align:left;">Name</label>
+        <input type="text" id="me-name-inp" />
+        <button class="btn" onclick="saveProfile()">Save Profile</button>
+        <button class="btn btn-green" onclick="switchView('wallet')">Add Funds</button>
+      </div>
+      <div class="card" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+        <div><strong id="st-ord">0</strong><div style="font-size:11px;color:var(--muted);">Orders</div></div>
+        <div><strong id="st-sp">Rs. 0</strong><div style="font-size:11px;color:var(--muted);">Spent</div></div>
+        <div><strong id="st-jn">-</strong><div style="font-size:11px;color:var(--muted);">Joined</div></div>
+      </div>
+      <div class="card">
+        <button class="d-btn" onclick="switchView('support')">💬 Contact Support</button>
+        <div style="height:8px;"></div>
+        <button class="d-btn" onclick="switchView('wallet')">💳 My Transactions</button>
+      </div>
+    </div>
+
+    <!-- SUPPORT -->
+    <div id="view-support" class="view">
+      <div class="card">
+        <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;">Support Chat</h3>
+        <div class="chat-box" id="chat-box"></div>
+        <div style="display:flex;gap:8px;">
+          <input id="chat-inp" type="text" placeholder="Message Admin..." style="margin:0;" />
+          <button class="btn" style="width:84px;margin:0;" onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER -->
+  <div class="drawer-bg" id="drw-bg" onclick="toggleDrawer(false)"></div>
+  <div class="drawer" id="drw">
+    <div class="drawer-top">
+      <div class="row"><strong id="drw-name">Guest</strong><button onclick="toggleDrawer(false)" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button></div>
+      <div id="drw-email" style="font-size:11.5px;opacity:.8;margin-top:2px;">Not signed in</div>
+      <div style="margin-top:10px;font-weight:900;">BALANCE: <span id="drw-bal">Rs. 0</span></div>
+      <button class="btn" id="drw-login" onclick="openModal('auth-modal')">Sign in with Google</button>
+      <button class="btn btn-outline" id="drw-logout" style="display:none;color:#fff;border-color:rgba(255,255,255,.3);" onclick="logoutAuth()">Logout</button>
+    </div>
+    <div class="drawer-menu">
+      <button class="d-btn" onclick="needAuth(()=>{switchView('wallet');toggleDrawer(false);})">💰 Add Funds</button>
+      <button class="d-btn" onclick="needAuth(()=>{switchView('me');toggleDrawer(false);})">👤 My Account</button>
+      <button class="d-btn" onclick="needAuth(()=>{switchView('wallet');toggleDrawer(false);})">⇄ My Transaction</button>
+      <button class="d-btn" onclick="needAuth(()=>{switchView('codes');toggleDrawer(false);})">🔑 My Code</button>
+      <button class="d-btn" onclick="needAuth(()=>{switchView('support     display: flex;
       flex-direction: column;
     }
     .prod-img-wrap {
