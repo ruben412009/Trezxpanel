@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TREZ PANEL OFFICIAL — DIGITAL STORE</title>
+  <style>
+    /* =====================================================================
+       PURE EMBEDDED CSS — ZERO EXTERNAL DEPENDENCIES
+       Light-Blue & White Translucent Glassmorphism + Full Dark Mode
+    ===================================================================== */
+    :root {
+      --bg-grad: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 45%, #ffffff 100%);
+      --glass-bg: rgba(255, 255, 255, 0.85);
+      --glass-card: rgba(255, 255, 255, 0.94);
+      --border: rgba(186, 230, 253, 0.9);
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-2: #0ea5e9;
+      --accent-soft: #e0f2fe;
+      --input-bg: #ffffff;
+      --shadow: 0 8px 24px rgba(14, 165, 233, 0.12);
+      --green: #10b981;
+      --green-soft: #d1fae5;
+      --pink: #ec4899;
+      --pink-soft: #fce7f3;
+      --purple: #8b5cf6;
+      --purple-soft: #ede9fe;
+      --yellow: #f59e0b;
+      --yellow-soft: #fef3c7;
+      --danger: #ef4444;
+      --danger-soft: #fee2e2;
+    }
+
+    body.dark {
+      --bg-grad: linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #1e293b 100%);
+      --glass-bg: rgba(15, 23, 42, 0.88);
+      --glass-card: rgba(30, 41, 59, 0.94);
+      --border: rgba(56, 189, 248, 0.24);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --input-bg: #0f172a;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      --green-soft: rgba(16, 185, 129, 0.2);
+      --pink-soft: rgba(236, 72, 153, 0.2);
+      --purple-soft: rgba(139, 92, 246, 0.2);
+      --yellow-soft: rgba(245, 158, 11, 0.2);
+      --danger-soft: rgba(239, 68, 68, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    svg {
+      display: inline-block;
+      flex-shrink: 0;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+
+    .hidden { display: none !important; }
+
+    /* Snowfall Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* App Container */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    /* Glass Surfaces */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .card {
+      background: var(--glass-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .brand-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-2);
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink);
+      border: 1.5px solid var(--glass-card);
+    }
+
+    /* Main Content */
+    .main {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Banner Carousel */
+    .carousel {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: #0f172a;
+      aspect-ratio: 16 / 8;
+    }
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.35s ease;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.55);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .carousel-btn.prev { left: 8px; }
+    .carousel-btn.next { right: 8px; }
+    .carousel-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+    }
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.5);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .carousel-dot.active {
+      width: 18px;
+      background: #38bdf8;
+    }
+
+    /* Social Cards (WhatsApp & TikTok) */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: inherit;
+      font-size: 12px;
+    }
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .social-wa .social-icon { background: #22c55e; color: #fff; }
+    .social-tt .social-icon { background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .social-title { font-weight: 800; font-size: 12px; }
+    .social-sub { font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; display: inline-block; }
+
+    /* Category Pills */
+    .cat-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--glass-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .cat-pill.active {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+    }
+
+    /* Search & Inputs */
+    .search-wrap { position: relative; }
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .input:focus {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+    }
+    .search-input { padding-left: 36px; border-radius: 15px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+    .b-green { background: var(--green-soft); color: #059669; }
+    .b-yellow { background: var(--yellow-soft); color: #b45309; }
+    .b-pink { background: var(--pink-soft); color: #be185d; }
+    .b-purple { background: var(--purple-soft); color: #6d28d9; }
+    .b-blue { background: var(--accent-soft); color: var(--accent); }
+    .b-red { background: var(--danger-soft); color: #b91c1c; }
+    body.dark .b-green { color: #34d399; }
+    body.dark .b-yellow { color: #fbbf24; }
+    body.dark .b-pink { color: #f472b6; }
+    body.dark .b-purple { color: #c4b5fd; }
+    body.dark .b-red { color: #f87171; }
+
+    /* Product Grid */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+    .prod-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .prod-img-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #0f172a;
+      overflow: hidden;
+    }
+    .prod-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .prod-badge {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+    }
+    .prod-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .prod-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .prod-price {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .prod-price strong {
+      color: var(--accent);
+      font-size: 13.5px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+    .btn-green { background: #10b981; color: #fff; }
+    .btn-soft { background: var(--accent-soft); color: var(--accent); }
+    .btn-outline {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 6px 10px; font-size: 10.5px; border-radius: 9px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 22px);
+      max-width: 458px;
+      z-index: 40;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 7px 6px;
+      border-radius: 99px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.18);
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Modals & Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(2, 6, 23, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Three-dot Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background: rgba(2, 6, 23, 0.42);
+    }
+    .drawer {
+      position: fixed;
+      top: 62px;
+      right: max(12px, calc(50% - 228px));
+      z-index: 76;
+      width: 278px;
+      padding: 14px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer-hero {
+      border-radius: 15px;
+      padding: 13px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .drawer-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      color: var(--text);
+    }
+    .drawer-item:hover { background: var(--accent-soft); }
+
+    /* Variants Grid */
+    .var-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .var-card {
+      padding: 10px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .var-card.selected {
+      border-color: var(--accent-2);
+      background: var(--accent-soft);
+    }
+    .var-card:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* 4-Tab Panel Details */
+    .detail-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .detail-tab {
+      padding: 7px 6px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-align: center;
+    }
+    .detail-tab.active {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      border-color: transparent;
+    }
+    .detail-panel {
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    /* Video Setup Box */
+    .video-box {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+    }
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      border: none;
+    }
+    .video-fallback {
+      padding: 18px 14px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 11.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Payment Method Buttons */
+    .pm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .pm-btn {
+      padding: 8px 6px;
+      border-radius: 11px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .pm-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Wallet Hero */
+    .wallet-hero {
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 65%, #7c3aed 100%);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Helpers */
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .col { display: flex; flex-direction: column; gap: 6px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .p-12 { padding: 12px; }
+    .p-14 { padding: 14px; }
+    .sec-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+    .text-xs { font-size: 11.5px; }
+    .text-sm { font-size: 13px; }
+    .text-muted { color: var(--text-muted); }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .divider { height: 1px; background: var(--border); margin: 4px 0; }
+    .qr-img {
+      width: 165px;
+      height: 165px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #fff;
+      padding: 6px;
+      border: 1px solid var(--border);
+      margin: 0 auto;
+      display: block;
+    }
+
+    /* Toast */
+    #toast-wrap {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: calc(100% - 32px);
+      max-width: 360px;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      background: #0f172a;
+    }
+    .toast.ok { background: #10b981; }
+    .toast.err { background: #ef4444; }
+    .toast.info { background: #0284c7; }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle Slow Snowfall Canvas -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Toast Container -->
+  <div id="toast-wrap"></div>
+
+  <!-- Full-Screen Banned Guard (Account / IP / Device) -->
+  <div id="banned-screen" class="hidden overlay" style="z-index: 200; background: #0f172a;">
+    <div class="card modal" style="text-align: center; align-items: center;">
+      <div style="font-size: 40px;">🚫</div>
+      <h2 style="font-size: 18px; font-weight: 800; color: #ef4444;">Access Blocked</h2>
+      <p class="text-xs text-muted">Your Account, IP, or Device has been restricted by TREZ PANEL OFFICIAL.</p>
+      <span class="badge b-red">BANNED</span>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+
+    <!-- 1. TOP HEADER -->
+    <header class="header glass">
+      <div class="brand" onclick="switchView('home')">
+        <img id="hdr-avatar" class="brand-avatar" src="" alt="TREZ" />
+        <div class="brand-text">
+          <div class="brand-title">TREZ PANEL OFFICIAL</div>
+          <div class="brand-sub">DIGITAL STORE</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Dark Mode Toggle -->
+        <button class="icon-btn" onclick="toggleDarkMode()" title="Dark Mode">
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          </svg>
+        </button>
+
+        <!-- Notification Bell -->
+        <button class="icon-btn" onclick="openNotifications()" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot"></span>
+        </button>
+
+        <!-- Three-Dot Menu -->
+        <button class="icon-btn" onclick="toggleDrawer(true)" title="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN VIEWS -->
+    <main class="main">
+
+      <!-- ============ VIEW: HOME ============ -->
+      <section id="view-home" class="col" style="gap: 13px;">
+        <!-- Sliding Banner Carousel -->
+        <div class="carousel">
+          <div id="carousel-track" class="carousel-track"></div>
+          <button class="carousel-btn prev" onclick="moveSlide(-1)">‹</button>
+          <button class="carousel-btn next" onclick="moveSlide(1)">›</button>
+          <div id="carousel-dots" class="carousel-dots"></div>
+        </div>
+
+        <!-- Official WhatsApp & TikTok Cards (NO Telegram) -->
+        <div class="social-grid">
+          <a id="link-wa" href="#" target="_blank" rel="noopener" class="card social-card social-wa">
+            <div class="social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.78 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.47-8.42zM12.05 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.71.97.99-3.62-.23-.37a9.88 9.88 0 0 1-1.51-5.25C2.19 6.47 6.61 2.05 12.05 2.05c2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.44-4.43 9.86-9.88 9.86zm5.41-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+            </div>
+            <div style="min-width:0;">
+              <div class="social-title">WhatsApp</div>
+              <div class="social-sub"><span class="live-dot"></span> Chat with us</div>
+            </div>
+          </a>
+
+          <a id="link-tt" href="#" target="_blank" rel="noopener" class="card social-card social-tt">
+            <div class="social-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.86 4.43v.01a6.28 6.28 0 0 0 1.96-4.44V8.73a8.26 8.26 0 0 0 4.84 1.56V6.84a4.85 4.85 0 0 1-1.07-.15z"/>
+              </svg>
+            </div>
+            <div style="min-width:0;">
+              <div class="social-title">TikTok</div>
+              <div class="social-sub"><span class="live-dot"></span> Follow us</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="cat-pills" class="cat-scroll"></div>
+
+        <!-- Search Bar -->
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="home-search" class="input search-input" type="text" placeholder="Search panels or products..." oninput="renderProducts()" />
+        </div>
+
+        <!-- Product Grid -->
+        <div class="row-between">
+          <h2 id="grid-heading" style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;">All Panels</h2>
+          <span id="grid-count" class="badge b-blue">0 Items</span>
+        </div>
+        <div id="prod-grid" class="prod-grid"></div>
+      </section>
+
+      <!-- ============ VIEW: WALLET ============ -->
+      <section id="view-wallet" class="hidden col" style="gap: 13px;">
+        <div class="wallet-hero">
+          <div class="text-xs" style="opacity: 0.88;">Available Wallet Balance</div>
+          <div id="wallet-balance" style="font-size: 30px; font-weight: 800; margin: 4px 0 12px;">रू 0.00</div>
+          <button class="btn btn-block" style="background: #fff; color: #0369a1;" onclick="openAddFundsModal()">+ Add Funds</button>
+        </div>
+        <div class="row-between">
+          <h3 style="font-size: 13px; font-weight: 800;">Recent Transactions</h3>
+          <button class="text-xs font-bold" style="color: var(--accent);" onclick="switchView('transactions')">View All →</button>
+        </div>
+        <div id="wallet-tx-list" class="col" style="gap: 9px;"></div>
+      </section>
+
+      <!-- ============ VIEW: CODES ============ -->
+      <section id="view-codes" class="hidden col" style="gap: 12px;">
+        <div class="row-between">
+          <h2 style="font-size: 17px; font-weight: 800;">My Codes</h2>
+          <span id="codes-count" class="badge b-purple">0 Keys</span>
+        </div>
+        <div id="codes-list" class="col" style="gap: 10px;"></div>
+      </section>
+
+      <!-- ============ VIEW: TRANSACTIONS ============ -->
+      <section id="view-transactions" class="hidden col" style="gap: 12px;">
+        <div class="row-between">
+          <h2 style="font-size: 17px; font-weight: 800;">My Transactions</h2>
+          <span id="tx-count" class="badge b-blue">0 Total</span>
+        </div>
+        <div id="tx-list" class="col" style="gap: 9px;"></div>
+      </section>
+
+      <!-- ============ VIEW: PROFILE (ME) ============ -->
+      <section id="view-profile" class="hidden col" style="gap: 13px;">
+        <div class="card p-14 col" style="align-items: center; text-align: center; gap: 10px;">
+          <div style="position: relative;">
+            <img id="prof-avatar" src="" style="width: 78px; height: 78px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent-2);" />
+            <label title="Change Photo" style="position: absolute; bottom: 0; right: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer;">
+              <input type="file" accept="image/*" class="hidden" onchange="uploadProfilePhoto(this)" />
+              📷
+            </label>
+          </div>
+          <div class="row" style="justify-content: center; flex-wrap: wrap;">
+            <span id="prof-name" style="font-size: 16px; font-weight: 800;">Customer</span>
+            <span id="prof-tier" class="badge b-purple">Regular</span>
+          </div>
+          <div id="prof-email" class="text-xs text-muted">user@gmail.com</div>
+          <div class="grid-2" style="width: 100%; margin-top: 4px;">
+            <div class="card p-12" style="box-shadow: none;">
+              <div class="text-xs text-muted">Total Orders</div>
+              <div id="prof-orders" style="font-size: 18px; font-weight: 800;">0</div>
+            </div>
+            <div class="card p-12" style="box-shadow: none;">
+              <div class="text-xs text-muted">Total Spent</div>
+              <div id="prof-spent" style="font-size: 18px; font-weight: 800; color: var(--accent);">रू 0</div>
+            </div>
+          </div>
+          <div class="row" style="width: 100%; margin-top: 4px;">
+            <input id="prof-name-input" class="input" type="text" placeholder="Edit display name..." />
+            <button class="btn btn-primary" onclick="saveProfileName()">Save</button>
+          </div>
+        </div>
+
+        <button class="btn btn-block" style="background: var(--danger-soft); color: #ef4444;" onclick="logoutGoogle()">🚪 Logout from Google</button>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- 8. STICKY BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button id="nav-home" class="nav-btn active" onclick="switchView('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>Home</span>
+    </button>
+    <button id="nav-wallet" class="nav-btn" onclick="switchView('wallet')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+      </svg>
+      <span>Wallet</span>
+    </button>
+    <button id="nav-codes" class="nav-btn" onclick="switchView('codes')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+      </svg>
+      <span>Codes</span>
+    </button>
+    <button id="nav-profile" class="nav-btn" onclick="switchView('profile')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span>Me</span>
+    </button>
+  </nav>
+
+  <!-- THREE-DOT MENU DRAWER -->
+  <div id="drawer-overlay" class="hidden drawer-overlay" onclick="toggleDrawer(false)"></div>
+  <aside id="drawer" class="hidden card drawer">
+    <!-- Guest Box -->
+    <div id="drawer-guest" class="drawer-hero" style="background: linear-gradient(135deg, #0f172a, #0369a1);">
+      <div style="font-size: 13px; font-weight: 800;">Welcome to TREZ Store</div>
+      <div style="font-size: 10.5px; opacity: 0.85;">Sign in to buy panels, manage wallet &amp; view keys.</div>
+      <button class="btn btn-block" style="background: #fff; color: #0f172a; margin-top: 4px;" onclick="toggleDrawer(false); openGoogleModal();">
+        <svg width="18" height="18" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Login with Google
+      </button>
+    </div>
+
+    <!-- Logged-In Box -->
+    <div id="drawer-user" class="hidden drawer-hero">
+      <div id="drawer-email" class="text-xs font-bold truncate">user@gmail.com</div>
+      <div style="font-size: 10px; opacity: 0.85;">Wallet Balance</div>
+      <div id="drawer-balance" style="font-size: 21px; font-weight: 800;">रू 0.00</div>
+      <button class="btn btn-sm btn-block" style="background: #fff; color: #0369a1; margin-top: 2px;" onclick="toggleDrawer(false); requireLogin(() => { switchView('wallet'); openAddFundsModal(); });">+ Add Funds</button>
+    </div>
+
+    <div class="col" style="gap: 2px;">
+      <button class="drawer-item" onclick="toggleDrawer(false); switchView('transactions');">⇄ My Transactions</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); switchView('codes');">🔑 My Codes</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); switchView('profile');">👤 My Account</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); requireLogin(() => { switchView('wallet'); openAddFundsModal(); });">💳 Add Funds</button>
+      <button id="drawer-logout" class="hidden drawer-item" style="color: #ef4444;" onclick="toggleDrawer(false); logoutGoogle();">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- STARTUP WHATSAPP GROUP POPUP -->
+  <div id="welcome-popup" class="hidden overlay">
+    <div class="card modal" style="text-align: center; max-width: 330px;">
+      <button class="modal-close" onclick="document.getElementById('welcome-popup').classList.add('hidden')">✕</button>
+      <div style="width: 56px; height: 56px; border-radius: 18px; background: #22c55e; color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.78 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.47-8.42z"/>
+        </svg>
+      </div>
+      <h3 style="font-size: 16px; font-weight: 800;">Join our official WhatsApp group</h3>
+      <p class="text-xs text-muted">Get instant updates, new panel releases, giveaways &amp; 24/7 support.</p>
+      <a id="welcome-join-btn" href="#" target="_blank" rel="noopener" class="btn btn-green btn-block" style="text-decoration: none;">Join Now</a>
+    </div>
+  </div>
+
+  <!-- JUST-IN-TIME GOOGLE LOGIN MODAL -->
+  <div id="google-modal" class="hidden overlay" style="z-index: 100;">
+    <div class="card modal" style="max-width: 330px; text-align: center;">
+      <button class="modal-close" onclick="closeGoogleModal()">✕</button>
+      <div style="width: 52px; height: 52px; border-radius: 16px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <h3 style="font-size: 17px; font-weight: 800;">Sign in to continue</h3>
+      <p class="text-xs text-muted">Login with Google to place orders, add funds, or view your keys.</p>
+      <button class="btn btn-outline btn-block" style="padding: 11px;" onclick="simulatedGoogleLogin()">
+        <svg width="20" height="20" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Continue with Google
+      </button>
+      <p style="font-size: 10px; color: var(--text-muted);">Demo mode: instant sign-in saved in localStorage.</p>
+    </div>
+  </div>
+
+  <!-- FIRST-TIME PRODUCT NOTICE MODAL -->
+  <div id="notice-modal" class="hidden overlay" style="z-index: 95;">
+    <div class="card modal" style="max-width: 340px;">
+      <div class="row-between">
+        <span class="badge b-blue">Important Notice</span>
+        <button class="modal-close" style="position: static;" onclick="document.getElementById('notice-modal').classList.add('hidden')">✕</button>
+      </div>
+      <h3 id="notice-prod-title" style="font-size: 15px; font-weight: 800;"></h3>
+      <div id="notice-prod-text" class="detail-panel"></div>
+      <label class="row text-xs font-bold" style="cursor: pointer;">
+        <input id="notice-check" type="checkbox" style="width: 17px; height: 17px;" onchange="document.getElementById('notice-continue-btn').disabled = !this.checked" />
+        <span>I have read and understood this</span>
+      </label>
+      <button id="notice-continue-btn" class="btn btn-primary btn-block" disabled onclick="proceedAfterNotice()">Continue</button>
+    </div>
+  </div>
+
+  <!-- PRODUCT BUY FLOW MODAL -->
+  <div id="buy-modal" class="hidden overlay" style="z-index: 90;">
+    <div class="card modal">
+      <button class="modal-close" onclick="closeBuyModal()">✕</button>
+      <div class="row">
+        <img id="buy-img" src="" style="width: 54px; height: 54px; border-radius: 13px; object-fit: cover;" />
+        <div style="min-width:0;">
+          <h3 id="buy-title" style="font-size: 15px; font-weight: 800;"></h3>
+          <span id="buy-cat" class="badge b-purple" style="margin-top: 3px;"></span>
+        </div>
+      </div>
+
+      <!-- 1. Variations -->
+      <div class="sec-label">Select Variation</div>
+      <div id="buy-variants" class="var-grid"></div>
+
+      <!-- 2. Explicitly Rendered 4-Tab Panel Details -->
+      <div class="sec-label">Panel Details</div>
+      <div id="buy-detail-tabs" class="detail-tabs">
+        <button type="button" class="detail-tab active" data-tab="rules" onclick="switchDetailTab('rules')">Rules</button>
+        <button type="button" class="detail-tab" data-tab="details" onclick="switchDetailTab('details')">Details</button>
+        <button type="button" class="detail-tab" data-tab="setup" onclick="switchDetailTab('setup')">Setup</button>
+        <button type="button" class="detail-tab" data-tab="links" onclick="switchDetailTab('links')">Links</button>
+      </div>
+      <div id="buy-detail-box" class="detail-panel"></div>
+
+      <!-- 3. Explicitly Rendered Video Setup -->
+      <div class="sec-label">Video Setup</div>
+      <div id="buy-video-box" class="video-box"></div>
+
+      <!-- 4. Payment Methods -->
+      <div class="sec-label">Payment Method</div>
+      <div class="pm-grid">
+        <button type="button" class="pm-btn active" id="pm-btn-esewa" onclick="selectBuyPayment('eSewa QR')">eSewa QR</button>
+        <button type="button" class="pm-btn" id="pm-btn-bank" onclick="selectBuyPayment('Bank QR')">Bank QR</button>
+        <button type="button" class="pm-btn" id="pm-btn-wallet" onclick="selectBuyPayment('Wallet Pay')">Wallet Pay</button>
+      </div>
+
+      <!-- QR + Direct Gallery Screenshot Upload -->
+      <div id="buy-qr-area" class="card p-12 col" style="box-shadow: none; align-items: center; text-align: center; gap: 8px;">
+        <img id="buy-qr-img" class="qr-img" src="" alt="Payment QR" />
+        <label class="btn btn-soft btn-block" style="cursor: pointer;">
+          <input id="buy-proof-input" type="file" accept="image/*" capture="environment" class="hidden" onchange="previewProofUpload(this, 'buy')" />
+          📷 Upload Screenshot (Gallery)
+        </label>
+        <img id="buy-proof-prev" class="hidden" style="max-height: 110px; border-radius: 10px; object-fit: contain;" />
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" style="padding: 12px;" onclick="submitOrder()">Send Buy Now</button>
+    </div>
+  </div>
+
+  <!-- ADD FUNDS MODAL -->
+  <div id="funds-modal" class="hidden overlay" style="z-index: 90;">
+    <div class="card modal" style="max-width: 360px;">
+      <button class="modal-close" onclick="document.getElementById('funds-modal').classList.add('hidden')">✕</button>
+      <h3 style="font-size: 16px; font-weight: 800;">Add Funds to Wallet</h3>
+      <input id="funds-amt" class="input" type="number" placeholder="Enter amount in NPR (रू)..." />
+      <div class="grid-2">
+        <button type="button" class="pm-btn active" id="fm-btn-esewa" onclick="selectFundsMethod('eSewa QR')">eSewa QR</button>
+        <button type="button" class="pm-btn" id="fm-btn-bank" onclick="selectFundsMethod('Bank QR')">Bank QR</button>
+      </div>
+      <img id="funds-qr-img" class="qr-img" src="" alt="QR" />
+      <label class="btn btn-soft btn-block" style="cursor: pointer;">
+        <input id="funds-proof-input" type="file" accept="image/*" capture="environment" class="hidden" onchange="previewProofUpload(this, 'funds')" />
+        📷 Upload Screenshot (Gallery)
+      </label>
+      <img id="funds-proof-prev" class="hidden" style="max-height: 100px; border-radius: 10px; margin: 0 auto;" />
+      <button type="button" class="btn btn-green btn-block" onclick="submitAddFunds()">Submit Add Funds</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       CLOUDFLARE READY API CONFIG
+       Point API_BASE to your Cloudflare Workers + D1 + R2 backend when live.
+    ===================================================================== */
+    const API_BASE = 'https://your-worker.trezpanel.workers.dev/api';
+    const STORAGE_KEY = 'trez_user_storefront_v1';
+
+    const DEFAULT_STATE = {
+      darkMode: false,
+      settings: {
+        storeAvatar: 'https://placehold.co/120x120/0ea5e9/ffffff?text=TREZ',
+        waLink: 'https://wa.me/9779800000000',
+        ttLink: 'https://www.tiktok.com/',
+        waGroup: 'https://chat.whatsapp.com/',
+        esewaQR: 'https://placehold.co/220x220/10b981/ffffff?text=eSewa+QR',
+        bankQR: 'https://placehold.co/220x220/0284c7/ffffff?text=Bank+QR',
+        banners: [
+          'https://placehold.co/800x400/0284c7/ffffff?text=TREZ+PANEL+OFFICIAL',
+          'https://placehold.co/800x400/0ea5e9/ffffff?text=50%25+OFF+FLASH+SALE',
+          'https://placehold.co/800x400/2563eb/ffffff?text=24%2F7+FAST+SUPPORT'
+        ],
+        categories: ['Free Fire Non Root', 'Free Fire Root', 'Free Fire iOS', 'PUBG Mobile']
+      },
+      user: {
+        isLoggedIn: false,
+        name: 'Guest User',
+        email: '',
+        avatar: 'https://placehold.co/120x120/0284c7/ffffff?text=U',
+        balance: 500,
+        tier: 'Regular',
+        banned: false
+      },
+      products: [
+        {
+          id: 'p1',
+          name: 'Drip Wire Android',
+          category: 'Free Fire Non Root',
+          status: 'ONLINE',
+          image: 'https://placehold.co/400x400/0f172a/38bdf8?text=DRIP+WIRE',
+          videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+          notice: '• Connect Wire before launching game\n• No refund after activation',
+          rules: 'Single device login only. Do not share or resell keys.',
+          details: 'Proxy VPN bypass with smooth ESP, silent aim, and server-safe protection.',
+          setup: '1. Install Drip Wire APK\n2. Paste your license key\n3. Tap Connect & launch game.',
+          links: 'APK Download: https://example.com/drip-wire\nSupport: https://wa.me/9779800000000',
+          variants: [
+            { label: '3 Days', price: 180, resellerPrice: 150, status: 'ONLINE' },
+            { label: '7 Days', price: 420, resellerPrice: 360, status: 'ONLINE' },
+            { label: '30 Days', price: 1100, resellerPrice: 950, status: 'OUT_OF_STOCK' }
+          ]
+        },
+        {
+          id: 'p2',
+          name: 'Drip Client Apkmod',
+          category: 'Free Fire Non Root',
+          status: 'ONLINE',
+          image: 'https://placehold.co/400x400/1e1b4b/e879f9?text=DRIP+CLIENT',
+          videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+          notice: '• Nepal & India servers safe\n• Always use latest APK version',
+          rules: 'No key sharing. Account bans are not covered.',
+          details: 'Silent aim, ESP line/box/health, anti-ban config.',
+          setup: '1. Uninstall stock client\n2. Install Drip Client APK\n3. Login & play.',
+          links: 'APK Link: https://example.com/drip-client',
+          variants: [
+            { label: '3 Hours', price: 25, resellerPrice: 20, status: 'ONLINE' },
+            { label: '1 Day', price: 75, resellerPrice: 60, status: 'ONLINE' },
+            { label: '7 Days', price: 350, resellerPrice: 290, status: 'ONLINE' }
+          ]
+        },
+        {
+          id: 'p3',
+          name: 'Rezzx Root Panel',
+          category: 'Free Fire Root',
+          status: 'MAINTENANCE',
+          image: 'https://placehold.co/400x400/450a0a/f87171?text=REZZX+ROOT',
+          videoUrl: '',
+          notice: '• Currently under maintenance for update',
+          rules: 'Rooted device required.',
+          details: 'Kernel level ESP & aim control.',
+          setup: 'Flash module via Magisk and reboot.',
+          links: 'Module Info: https://example.com/rezzx',
+          variants: [
+            { label: '1 Day', price: 120, resellerPrice: 95, status: 'OUT_OF_STOCK' },
+            { label: '7 Days', price: 500, resellerPrice: 420, status: 'OUT_OF_STOCK' }
+          ]
+        },
+        {
+          id: 'p4',
+          name: 'TREZ iOS Lite',
+          category: 'Free Fire iOS',
+          status: 'ONLINE',
+          image: 'https://placehold.co/400x400/064e3b/34d399?text=TREZ+iOS',
+          videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+          notice: '• Works on iOS 15–18 without jailbreak',
+          rules: 'Keep certificate active.',
+          details: 'Clean ESP & smooth aim assist.',
+          setup: 'Install IPA using Scarlet or ESign.',
+          links: 'IPA Link: https://example.com/trez-ios',
+          variants: [
+            { label: '1 Day', price: 150, resellerPrice: 120, status: 'ONLINE' },
+            { label: '7 Days', price: 650, resellerPrice: 540, status: 'ONLINE' }
+          ]
+        }
+      ],
+      orders: [
+        {
+          id: '#21001',
+          type: 'ORDER',
+          userEmail: 'aarav@gmail.com',
+          panelName: 'Drip Client Apkmod',
+          variant: '1 Day',
+          amount: 75,
+          method: 'Wallet Pay',
+          date: '2026-12-29 08:15 PM',
+          status: 'APPROVED',
+          key: 'TREZ-8842-XKLA-1102',
+          proof: ''
+        }
+      ],
+      seenNotices: {}
+    };
+
+    let state = loadState();
+    let slideIdx = 0;
+    let slideTimer = null;
+    let selectedCategory = 'ALL';
+    let selectedProduct = null;
+    let selectedVarIdx = 0;
+    let activeDetailTab = 'rules';
+    let buyMethod = 'eSewa QR';
+    let fundsMethod = 'eSewa QR';
+    let buyProofData = '';
+    let fundsProofData = '';
+    let pendingAuthFn = null;
+
+    function loadState() {
+      try {
+        const s = localStorage.getItem(STORAGE_KEY);
+        if (s) return JSON.parse(s);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function toast(msg, type = 'info') {
+      const wrap = document.getElementById('toast-wrap');
+      const el = document.createElement('div');
+      el.className = 'toast ' + (type === 'success' ? 'ok' : type === 'error' ? 'err' : 'info');
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+      saveState();
+    }
+    function applyTheme() {
+      document.body.classList.toggle('dark', !!state.darkMode);
+      document.getElementById('icon-moon').classList.toggle('hidden', !!state.darkMode);
+      document.getElementById('icon-sun').classList.toggle('hidden', !state.darkMode);
+    }
+
+    // ==================== AUTH (JUST-IN-TIME GOOGLE LOGIN) ====================
+    function requireLogin(fn) {
+      if (state.user && state.user.isLoggedIn) {
+        fn();
+      } else {
+        pendingAuthFn = fn;
+        openGoogleModal();
+      }
+    }
+    function openGoogleModal() {
+      document.getElementById('google-modal').classList.remove('hidden');
+    }
+    function closeGoogleModal() {
+      document.getElementById('google-modal').classList.add('hidden');
+      pendingAuthFn = null;
+    }
+    function simulatedGoogleLogin() {
+      /* =====================================================================
+         REAL GOOGLE OAUTH PLACEHOLDER
+         Replace with Google Identity Services (gsi/client) or Cloudflare OAuth
+         callback at `${API_BASE}/auth/google` when deploying to your domain.
+      ===================================================================== */
+      state.user.isLoggedIn = true;
+      if (!state.user.email) {
+        state.user.name = 'Aarav Sharma';
+        state.user.email = 'aarav@gmail.com';
+        state.user.avatar = 'https://placehold.co/120x120/38bdf8/ffffff?text=AS';
+      }
+      saveState();
+      document.getElementById('google-modal').classList.add('hidden');
+      toast('Signed in with Google!', 'success');
+      if (typeof pendingAuthFn === 'function') {
+        const fn = pendingAuthFn;
+        pendingAuthFn = null;
+        fn();
+      }
+    }
+    function logoutGoogle() {
+      state.user.isLoggedIn = false;
+      saveState();
+      toast('Logged out.', 'info');
+      switchView('home');
+    }
+
+    // ==================== NAVIGATION & DRAWER ====================
+    function toggleDrawer(show) {
+      document.getElementById('drawer-overlay').classList.toggle('hidden', !show);
+      document.getElementById('drawer').classList.toggle('hidden', !show);
+      if (show) {
+        const loggedIn = !!state.user.isLoggedIn;
+        document.getElementById('drawer-guest').classList.toggle('hidden', loggedIn);
+        document.getElementById('drawer-user').classList.toggle('hidden', !loggedIn);
+        document.getElementById('drawer-logout').classList.toggle('hidden', !loggedIn);
+        if (loggedIn) {
+          document.getElementById('drawer-email').textContent = state.user.email;
+          document.getElementById('drawer-balance').textContent = `रू ${state.user.balance.toFixed(2)}`;
+        }
+      }
+    }
+
+    function openNotifications() {
+      toast('Flash Sale live! Up to 50% off on selected panels.', 'info');
+    }
+
+    function switchView(view) {
+      const protectedViews = ['wallet', 'codes', 'transactions', 'profile'];
+      if (protectedViews.includes(view) && !state.user.isLoggedIn) {
+        requireLogin(() => switchView(view));
+        return;
+      }
+      ['home', 'wallet', 'codes', 'transactions', 'profile'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+      });
+      ['home', 'wallet', 'codes', 'profile'].forEach(v => {
+        const el = document.getElementById('nav-' + v);
+        if (el) el.classList.toggle('active', v === view);
+      });
+      if (view === 'home') renderHome();
+      if (view === 'wallet') renderWallet();
+      if (view === 'codes') renderCodes();
+      if (view === 'transactions') renderTransactions();
+      if (view === 'profile') renderProfile();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== HOME ====================
+    function renderHeaderAndLinks() {
+      document.getElementById('hdr-avatar').src = state.settings.storeAvatar;
+      document.getElementById('link-wa').href = state.settings.waLink;
+      document.getElementById('link-tt').href = state.settings.ttLink;
+      document.getElementById('welcome-join-btn').href = state.settings.waGroup;
+    }
+
+    function renderCarousel() {
+      const banners = state.settings.banners;
+      document.getElementById('carousel-track').innerHTML = banners.map(src =>
+        `<img class="carousel-slide" src="${src}" alt="Banner" />`
+      ).join('');
+      document.getElementById('carousel-dots').innerHTML = banners.map((_, i) =>
+        `<button class="carousel-dot ${i === slideIdx ? 'active' : ''}" onclick="goSlide(${i})"></button>`
+      ).join('');
+      updateCarouselPos();
+    }
+    function updateCarouselPos() {
+      document.getElementById('carousel-track').style.transform = `translateX(-${slideIdx * 100}%)`;
+      document.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === slideIdx));
+    }
+    function moveSlide(dir) {
+      const len = state.settings.banners.length;
+      if (!len) return;
+      slideIdx = (slideIdx + dir + len) % len;
+      updateCarouselPos();
+    }
+    function goSlide(i) {
+      slideIdx = i;
+      updateCarouselPos();
+    }
+
+    function renderCategories() {
+      const cats = ['ALL', ...state.settings.categories];
+      document.getElementById('cat-pills').innerHTML = cats.map(c =>
+        `<button class="cat-pill ${selectedCategory === c ? 'active' : ''}" onclick="selectCat('${c}')">${c === 'ALL' ? 'All' : c}</button>`
+      ).join('');
+    }
+    function selectCat(c) {
+      selectedCategory = c;
+      document.getElementById('grid-heading').textContent = c === 'ALL' ? 'All Panels' : c;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById('home-search').value || '').toLowerCase().trim();
+      const list = state.products.filter(p =>
+        (selectedCategory === 'ALL' || p.category === selectedCategory) &&
+        p.name.toLowerCase().includes(q)
+      );
+      document.getElementById('grid-count').textContent = `${list.length} Items`;
+      document.getElementById('prod-grid').innerHTML = list.map(p => {
+        const minPrice = p.variants.length
+          ? Math.min(...p.variants.map(v => state.user.tier === 'Reseller' ? v.resellerPrice : v.price))
+          : 0;
+        const bCls = p.status === 'ONLINE' ? 'b-green' : p.status === 'MAINTENANCE' ? 'b-yellow' : 'b-pink';
+        return `<div class="card prod-card">
+          <div class="prod-img-wrap">
+            <img class="prod-img" src="${p.image}" alt="${p.name}" />
+            <span class="badge prod-badge ${bCls}">${p.status}</span>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name truncate">${p.name}</div>
+            <div class="prod-price">from <strong>रू ${minPrice}</strong></div>
+            <button class="btn btn-primary btn-block btn-sm" style="margin-top: auto;" onclick="openProduct('${p.id}')">Buy Now</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderHome() {
+      renderHeaderAndLinks();
+      renderCarousel();
+      renderCategories();
+      renderProducts();
+    }
+
+    // ==================== BUY FLOW ====================
+    function openProduct(id) {
+      selectedProduct = state.products.find(p => p.id === id);
+      if (!selectedProduct) return;
+      if (selectedProduct.notice && !state.seenNotices[id]) {
+        document.getElementById('notice-prod-title').textContent = selectedProduct.name;
+        document.getElementById('notice-prod-text').textContent = selectedProduct.notice;
+        document.getElementById('notice-check').checked = false;
+        document.getElementById('notice-continue-btn').disabled = true;
+        document.getElementById('notice-modal').classList.remove('hidden');
+      } else {
+        openBuyModal();
+      }
+    }
+    function proceedAfterNotice() {
+      state.seenNotices[selectedProduct.id] = true;
+      saveState();
+      document.getElementById('notice-modal').classList.add('hidden');
+      openBuyModal();
+    }
+    function closeBuyModal() {
+      document.getElementById('buy-modal').classList.add('hidden');
+      document.getElementById('buy-video-box').innerHTML = '';
+    }
+    function openBuyModal() {
+      const p = selectedProduct;
+      buyProofData = '';
+      document.getElementById('buy-proof-prev').classList.add('hidden');
+      document.getElementById('buy-img').src = p.image;
+      document.getElementById('buy-title').textContent = p.name;
+      document.getElementById('buy-cat').textContent = p.category;
+
+      selectedVarIdx = Math.max(0, p.variants.findIndex(v => v.status === 'ONLINE'));
+      renderBuyVariants();
+
+      // Always reset to Rules tab and render 4-tab Panel Details
+      switchDetailTab('rules');
+
+      // Always render Video Setup section
+      renderVideoSetup(p.videoUrl);
+
+      selectBuyPayment('eSewa QR');
+      document.getElementById('buy-modal').classList.remove('hidden');
+    }
+    function renderBuyVariants() {
+      const p = selectedProduct;
+      document.getElementById('buy-variants').innerHTML = p.variants.map((v, i) => {
+        const out = v.status !== 'ONLINE';
+        const price = state.user.tier === 'Reseller' ? v.resellerPrice : v.price;
+        return `<button type="button" class="var-card ${i === selectedVarIdx && !out ? 'selected' : ''}" ${out ? 'disabled' : ''} onclick="selectedVarIdx=${i}; renderBuyVariants();">
+          <div class="row-between">
+            <span class="text-xs font-extrabold">${v.label}</span>
+            <span class="badge ${out ? 'b-red' : 'b-green'}">${out ? 'OUT OF STOCK' : 'ONLINE'}</span>
+          </div>
+          <div style="font-size: 13px; font-weight: 800; color: var(--accent);">रू ${price}</div>
+        </button>`;
+      }).join('');
+    }
+    function switchDetailTab(tab) {
+      activeDetailTab = tab;
+      document.querySelectorAll('#buy-detail-tabs .detail-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      const val = (selectedProduct && selectedProduct[tab]) ? selectedProduct[tab].trim() : '';
+      document.getElementById('buy-detail-box').textContent = val || `No ${tab} added for this panel yet.`;
+    }
+    function renderVideoSetup(url) {
+      const box = document.getElementById('buy-video-box');
+      if (url && /^https?:\/\//i.test(url.trim())) {
+        box.innerHTML = `<iframe class="video-frame" src="${url.trim()}" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>`;
+      } else {
+        box.innerHTML = `<div class="video-fallback">
+          <div style="font-size: 22px;">🎬</div>
+          <strong>Video Setup Not Set</strong>
+          <span>Check the Setup tab above for step-by-step instructions.</span>
+        </div>`;
+      }
+    }
+    function selectBuyPayment(m) {
+      buyMethod = m;
+      document.getElementById('pm-btn-esewa').classList.toggle('active', m === 'eSewa QR');
+      document.getElementById('pm-btn-bank').classList.toggle('active', m === 'Bank QR');
+      document.getElementById('pm-btn-wallet').classList.toggle('active', m === 'Wallet Pay');
+      const qrArea = document.getElementById('buy-qr-area');
+      if (m === 'Wallet Pay') {
+        qrArea.classList.add('hidden');
+      } else {
+        qrArea.classList.remove('hidden');
+        document.getElementById('buy-qr-img').src = m === 'eSewa QR' ? state.settings.esewaQR : state.settings.bankQR;
+      }
+    }
+    function previewProofUpload(input, target) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = e => {
+        if (target === 'buy') {
+          buyProofData = e.target.result;
+          const img = document.getElementById('buy-proof-prev');
+          img.src = buyProofData;
+          img.classList.remove('hidden');
+        } else {
+          fundsProofData = e.target.result;
+          const img = document.getElementById('funds-proof-prev');
+          img.src = fundsProofData;
+          img.classList.remove('hidden');
+        }
+      };
+      r.readAsDataURL(f);
+    }
+    function submitOrder() {
+      if (!state.user.isLoggedIn) {
+        requireLogin(() => toast('Signed in! Tap Send Buy Now to complete your order.', 'success'));
+        return;
+      }
+      const v = selectedProduct.variants[selectedVarIdx];
+      if (!v || v.status !== 'ONLINE') {
+        toast('Selected variant is Out of Stock.', 'error');
+        return;
+      }
+      const price = state.user.tier === 'Reseller' ? v.resellerPrice : v.price;
+      if (buyMethod === 'Wallet Pay') {
+        if (state.user.balance < price) {
+          toast('Insufficient wallet balance!', 'error');
+          return;
+        }
+        state.user.balance -= price;
+      } else if (!buyProofData) {
+        toast('Please upload payment screenshot from gallery.', 'error');
+        return;
+      }
+      state.orders.unshift({
+        id: '#' + Math.floor(21000 + Math.random() * 8999),
+        type: 'ORDER',
+        userEmail: state.user.email,
+        panelName: selectedProduct.name,
+        variant: v.label,
+        amount: price,
+        method: buyMethod,
+        date: new Date().toLocaleString(),
+        status: 'PENDING',
+        key: '',
+        proof: buyProofData
+      });
+      saveState();
+      closeBuyModal();
+      toast('Order submitted! Pending admin approval.', 'success');
+      switchView('transactions');
+    }
+
+    // ==================== WALLET / CODES / TX / PROFILE ====================
+    function renderWallet() {
+      document.getElementById('wallet-balance').textContent = `रू ${state.user.balance.toFixed(2)}`;
+      const myTx = state.orders.filter(o => o.userEmail === state.user.email);
+      document.getElementById('wallet-tx-list').innerHTML = myTx.slice(0, 5).map(renderTxCard).join('')
+        || '<div class="card p-14 text-xs text-muted" style="text-align:center;">No transactions yet.</div>';
+    }
+    function openAddFundsModal() {
+      fundsProofData = '';
+      document.getElementById('funds-proof-prev').classList.add('hidden');
+      selectFundsMethod('eSewa QR');
+      document.getElementById('funds-modal').classList.remove('hidden');
+    }
+    function selectFundsMethod(m) {
+      fundsMethod = m;
+      document.getElementById('fm-btn-esewa').classList.toggle('active', m === 'eSewa QR');
+      document.getElementById('fm-btn-bank').classList.toggle('active', m === 'Bank QR');
+      document.getElementById('funds-qr-img').src = m === 'eSewa QR' ? state.settings.esewaQR : state.settings.bankQR;
+    }
+    function submitAddFunds() {
+      const amt = parseFloat(document.getElementById('funds-amt').value) || 0;
+      if (amt <= 0) { toast('Enter a valid amount.', 'error'); return; }
+      if (!fundsProofData) { toast('Upload payment screenshot.', 'error'); return; }
+      state.orders.unshift({
+        id: '#TOP' + Math.floor(100 + Math.random() * 899),
+        type: 'TOPUP',
+        userEmail: state.user.email,
+        panelName: 'Wallet Add Funds',
+        variant: 'Top-up',
+        amount: amt,
+        method: fundsMethod,
+        date: new Date().toLocaleString(),
+        status: 'PENDING',
+        key: '',
+        proof: fundsProofData
+      });
+      saveState();
+      document.getElementById('funds-modal').classList.add('hidden');
+      toast('Top-up submitted for approval!', 'success');
+      renderWallet();
+    }
+
+    function renderTxCard(o) {
+      const cls = o.status === 'APPROVED' ? 'b-green' : o.status === 'PENDING' ? 'b-yellow' : o.status === 'REFUNDED' ? 'b-purple' : 'b-pink';
+      return `<div class="card p-12 col" style="gap: 5px;">
+        <div class="row-between">
+          <strong class="text-xs">${o.panelName} (${o.variant})</strong>
+          <span class="badge ${cls}">${o.status}</span>
+        </div>
+        <div class="row-between text-xs text-muted">
+          <span>${o.method} • ${o.date}</span>
+          <strong style="color: var(--accent);">रू ${o.amount}</strong>
+        </div>
+      </div>`;
+    }
+    function renderTransactions() {
+      const myTx = state.orders.filter(o => o.userEmail === state.user.email);
+      document.getElementById('tx-count').textContent = `${myTx.length} Total`;
+      document.getElementById('tx-list').innerHTML = myTx.map(renderTxCard).join('')
+        || '<div class="card p-14 text-xs text-muted" style="text-align:center;">No transactions yet.</div>';
+    }
+    function renderCodes() {
+      const keys = state.orders.filter(o => o.userEmail === state.user.email && o.type === 'ORDER' && o.status === 'APPROVED' && o.key);
+      document.getElementById('codes-count').textContent = `${keys.length} Keys`;
+      document.getElementById('codes-list').innerHTML = keys.map(o => `
+        <div class="card p-12 col" style="gap: 8px;">
+          <div class="row-between">
+            <strong class="text-sm">${o.panelName}</strong>
+            <span class="badge b-green">${o.variant}</span>
+          </div>
+          <div class="row-between" style="background: var(--accent-soft); padding: 8px 10px; border-radius: 10px;">
+            <code class="text-xs font-bold">${o.key}</code>
+            <button class="btn btn-primary btn-sm" onclick="copyText('${o.key}')">Copy</button>
+          </div>
+        </div>
+      `).join('') || '<div class="card p-14 text-xs text-muted" style="text-align:center;">No purchased keys yet.</div>';
+    }
+    function copyText(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      toast('Key copied!', 'success');
+    }
+    function renderProfile() {
+      const myOrders = state.orders.filter(o => o.userEmail === state.user.email && o.type === 'ORDER');
+      const spent = myOrders.filter(o => o.status === 'APPROVED').reduce((s, o) => s + o.amount, 0);
+      document.getElementById('prof-avatar').src = state.user.avatar;
+      document.getElementById('prof-name').textContent = state.user.name;
+      document.getElementById('prof-email').textContent = state.user.email;
+      document.getElementById('prof-tier').textContent = state.user.tier;
+      document.getElementById('prof-orders').textContent = myOrders.length;
+      document.getElementById('prof-spent').textContent = `रू ${spent}`;
+      document.getElementById('prof-name-input').value = state.user.name;
+    }
+    function saveProfileName() {
+      const v = document.getElementById('prof-name-input').value.trim();
+      if (!v) return;
+      state.user.name = v;
+      saveState();
+      renderProfile();
+      toast('Name updated!', 'success');
+    }
+    function uploadProfilePhoto(input) {
+      const f = input.files && input.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = e => { state.user.avatar = e.target.result; saveState(); renderProfile(); toast('Profile photo updated!', 'success'); };
+      r.readAsDataURL(f);
+    }
+
+    // Slow Snowfall Animation
+    function initSnow() {
+      const c = document.getElementById('snow-canvas');
+      const ctx = c.getContext('2d');
+      let w, h, flakes = [];
+      const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+      window.addEventListener('resize', resize); resize();
+      for (let i = 0; i < 36; i++) {
+        flakes.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*2.2+0.8, s: Math.random()*0.55+0.18, d: Math.random()*Math.PI*2 });
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = document.body.classList.contains('dark') ? 'rgba(224,242,254,0.38)' : 'rgba(14,165,233,0.20)';
+        flakes.forEach(f => {
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill();
+          f.y += f.s; f.x += Math.sin(f.d) * 0.3; f.d += 0.01;
+          if (f.y > h) { f.y = -5; f.x = Math.random()*w; }
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // Boot
+    window.onload = () => {
+      applyTheme();
+      document.getElementById('banned-screen').classList.toggle('hidden', !state.user.banned);
+      renderHome();
+      initSnow();
+      slideTimer = setInterval(() => moveSlide(1), 4500);
+      setTimeout(() => document.getElementById('welcome-popup').classList.remove('hidden'), 500);
+    };
+  </script>
+</body>
+</html>
