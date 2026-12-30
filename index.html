@@ -1229,7 +1229,7 @@
         {
           id: '#21001',
           type: 'ORDER',
-          userEmail: 'aarav@gmail.com',
+          userEmail: '',
           panelName: 'Drip Client Apkmod',
           variant: '1 Day',
           amount: 75,
@@ -1303,27 +1303,9 @@
       document.getElementById('google-modal').classList.add('hidden');
       pendingAuthFn = null;
     }
-    function simulatedGoogleLogin() {
-      /* =====================================================================
-         REAL GOOGLE OAUTH PLACEHOLDER
-         Replace with Google Identity Services (gsi/client) or Cloudflare OAuth
-         callback at `${API_BASE}/auth/google` when deploying to your domain.
-      ===================================================================== */
-      state.user.isLoggedIn = true;
-      if (!state.user.email) {
-        state.user.name = 'Aarav Sharma';
-        state.user.email = 'aarav@gmail.com';
-        state.user.avatar = 'https://placehold.co/120x120/38bdf8/ffffff?text=AS';
-      }
-      saveState();
-      document.getElementById('google-modal').classList.add('hidden');
-      toast('Signed in with Google!', 'success');
-      if (typeof pendingAuthFn === 'function') {
-        const fn = pendingAuthFn;
-        pendingAuthFn = null;
-        fn();
-      }
-    }
+   function simulatedGoogleLogin() {
+  window.location.href = "/auth/google";
+}
     function logoutGoogle() {
       state.user.isLoggedIn = false;
       saveState();
