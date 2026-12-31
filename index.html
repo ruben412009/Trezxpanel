@@ -1172,7 +1172,7 @@
           'https://placehold.co/800x400/0ea5e9/ffffff?text=50%25+OFF+FLASH+SALE',
           'https://placehold.co/800x400/2563eb/ffffff?text=24%2F7+FAST+SUPPORT'
         ],
-        categories: ['Free Fire Non Root', 'Free Fire Root', 'Free Fire iOS', 'PUBG Mobile']
+        categories: ['Free Fire Non Root', 'Free Fire Root', 'Free Fire iOS', 'Free Fire Android + iOS']
       },
       user: {
         uid: '',
@@ -1541,29 +1541,73 @@
 
     function renderProducts() {
       const q = (document.getElementById('home-search').value || '').toLowerCase().trim();
-      const list = (state.products || []).filter(p =>
-        (selectedCategory === 'ALL' || p.category === selectedCategory) &&
-        p.name.toLowerCase().includes(q)
-      );
-      document.getElementById('grid-count').textContent = `${list.length} Items`;
-      document.getElementById('prod-grid').innerHTML = list.map(p => {
-        const vars = p.variants || [];
-        const minPrice = vars.length
-          ? Math.min(...vars.map(v => state.user.tier === 'Reseller' ? v.resellerPrice : v.price))
-          : 0;
-        const bCls = p.status === 'ONLINE' ? 'b-green' : p.status === 'MAINTENANCE' ? 'b-yellow' : 'b-pink';
-        return `<div class="card prod-card">
-          <div class="prod-img-wrap">
-            <img class="prod-img" src="${p.image}" alt="${p.name}" />
-            <span class="badge prod-badge ${bCls}">${p.status}</span>
-          </div>
-          <div class="prod-body">
-            <div class="prod-name truncate">${p.name}</div>
-            <div class="prod-price">from <strong>रू ${minPrice}</strong></div>
-            <button class="btn btn-primary btn-block btn-sm" style="margin-top: auto;" onclick="openProduct('${p.id}')">Buy Now</button>
-          </div>
-        </div>`;
-      }).join('');
+      const list = (state.products || []).filter(p => {
+    const cat = String(p.category || '').trim();
+    const isCombo = cat === 'Free Fire Android + iOS';
+    let catMatch = false;
+
+    if (selectedCategory === 'ALL') {
+      catMatch = true;
+    } else if (selectedCategory === 'Free Fire Non Root') {
+      catMatch = cat === 'Free Fire Non Root' || isCombo;
+    } else if (selectedCategory === 'Free Fire iOS') {
+      catMatch = cat === 'Free Fire iOS' || isCombo;
+    } else {
+      catMatch = cat === selectedCategory;
+    }
+
+    return catMatch && String(p.name || '').toLowerCase().includes(q);
+  });
+
+  const renderCard = p => {
+    const vars = p.variants || [];
+    const minPrice = vars.length
+      ? Math.min(...vars.map(v => state.user.tier === 'Reseller' ? v.resellerPrice : v.price))
+      : 0;
+    const bCls = p.status === 'ONLINE' ? 'b-green' : p.status === 'MAINTENANCE' ? 'b-yellow' : 'b-red';
+    return `<div class="card prod-card">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="${p.image}" alt="${p.name}" />
+        <span class="badge prod-badge ${bCls}">${p.status}</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-name truncate">${p.name}</div>
+        <div class="prod-price">from <strong>₹${minPrice}</strong></div>
+        <button class="btn btn-primary btn-block btn-sm" style="margin-top:auto;" onclick="openProduct('${p.id}')">View</button>
+      </div>
+    </div>`;
+  };
+
+  document.getElementById('grid-count').textContent = `${list.length} Items`;
+
+  if (selectedCategory === 'ALL') {
+    const order = ['Free Fire Non Root', 'Free Fire iOS', 'Free Fire Root'];
+    const shown = new Set();
+    let html = '';
+
+    order.forEach(groupName => {
+      const items = list.filter(p => {
+        if (shown.has(p.id)) return false;
+        const cat = String(p.category || '').trim();
+        const isCombo = cat === 'Free Fire Android + iOS';
+        if (groupName === 'Free Fire Non Root') return cat === 'Free Fire Non Root' || isCombo;
+        if (groupName === 'Free Fire iOS') return cat === 'Free Fire iOS' || isCombo;
+        return cat === groupName;
+      });
+      if (items.length) {
+        items.forEach(p => shown.add(p.id));
+        html += `<div style="grid-column:1/-1;font-weight:700;margin:10px 0 4px;">${groupName}</div>` + items.map(renderCard).join('');
+      }
+    });
+
+    const rest = list.filter(p => !shown.has(p.id));
+    if (rest.length) {
+      html += `<div style="grid-column:1/-1;font-weight:700;margin:10px 0 4px;">Other Panels</div>` + rest.map(renderCard).join('');
+    }
+    document.getElementById('prod-grid').innerHTML = html;
+  } else {
+    document.getElementById('prod-grid').innerHTML = list.map(renderCard).join('');
+  }
     }
 
     function renderHome() {
