@@ -1692,8 +1692,78 @@
         b.classList.toggle('active', b.dataset.tab === tab);
       });
       const val = (selectedProduct && selectedProduct[tab]) ? selectedProduct[tab].trim() : '';
-      document.getElementById('buy-detail-box').textContent = val || `No ${tab} added for this panel yet.`;
+      const detailBox = document.getElementById('buy-detail-box');
+  if (detailBox) {
+    renderDetailText(detailBox, val || `No ${tab} added for this panel yet.`);
+  }
     }
+function renderDetailText(container, rawText) {
+  const text = String(rawText || '').trim();
+  container.innerHTML = '';
+
+  if (!text) {
+    container.textContent = '';
+    return;
+  }
+
+  const lines = text.split(/\r?\n/);
+
+  lines.forEach((line, lineIdx) => {
+    if (lineIdx > 0) {
+      container.appendChild(document.createElement('br'));
+    }
+
+    const tokenRegex = /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|[^|\n]+\|\s*https?:\/\/[^\s]+|https?:\/\/[^\s<]+)/g;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = tokenRegex.exec(line)) !== null) {
+      if (match.index > lastIndex) {
+        container.appendChild(
+          document.createTextNode(line.slice(lastIndex, match.index))
+        );
+      }
+
+      const token = match[0].trim();
+      let label = token;
+      let href = token;
+
+      const mdMatch = token.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+      const pipeMatch = token.match(/^([^|]+)\|\s*(https?:\/\/[^\s]+)$/);
+
+      if (mdMatch) {
+        label = mdMatch[1].trim();
+        href = mdMatch[2].trim();
+      } else if (pipeMatch) {
+        label = pipeMatch[1].trim();
+        href = pipeMatch[2].trim();
+      } else if (/apk/i.test(href)) {
+        label = 'APK Link';
+      } else if (/mediafire\.com/i.test(href)) {
+        label = 'MediaFire Download';
+      } else if (/whatsapp\.com|wa\.me/i.test(href)) {
+        label = 'WhatsApp Link';
+      }
+
+      const a = document.createElement('a');
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = label;
+      a.style.color = '#60a5fa';
+      a.style.textDecoration = 'underline';
+      a.style.fontWeight = '600';
+      a.style.wordBreak = 'break-word';
+      container.appendChild(a);
+
+      lastIndex = tokenRegex.lastIndex;
+    }
+
+    if (lastIndex < line.length) {
+      container.appendChild(document.createTextNode(line.slice(lastIndex)));
+    }
+  });
+}
     function renderVideoSetup(url) {
       const box = document.getElementById('buy-video-box');
       if (url && /^https?:\/\//i.test(url.trim())) {
