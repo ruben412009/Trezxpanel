@@ -1017,6 +1017,10 @@
       toast(`${p.name} set to ${p.status}`, 'info');
     }
     function openPanelModal(id = '') {
+const pmCat = document.getElementById('pm-cat');
+  if (pmCat && ![...pmCat.options].some(o => o.value === 'Free Fire Android + iOS')) {
+    pmCat.add(new Option('Free Fire Android + iOS', 'Free Fire Android + iOS'));
+  }
       const p = id ? db.panels.find(x => x.id === id) : null;
       document.getElementById('pm-title').textContent = p ? `Edit: ${p.name}` : 'Add New Panel';
       document.getElementById('pm-id').value = p ? p.id : '';
