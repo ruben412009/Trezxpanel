@@ -417,7 +417,12 @@
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="font-bold text-slate-500">Category</label>
-            <input id="pm-cat" type="text" placeholder="Free Fire Non Root" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
+        <select id="pm-cat" class="w-full mt-1 rounded-xl border px-3 py-2 text-sm">
+  <option value="Android">Android</option>
+  <option value="iOS">iOS</option>
+  <option value="Root">Root</option>
+  <option value="iOS + Android">iOS + Android</option>
+</select>
           </div>
           <div>
             <label class="font-bold text-slate-500">Status</label>
@@ -1017,10 +1022,6 @@
       toast(`${p.name} set to ${p.status}`, 'info');
     }
     function openPanelModal(id = '') {
-const pmCat = document.getElementById('pm-cat');
-  if (pmCat && ![...pmCat.options].some(o => o.value === 'Free Fire Android + iOS')) {
-    pmCat.add(new Option('Free Fire Android + iOS', 'Free Fire Android + iOS'));
-  }
       const p = id ? db.panels.find(x => x.id === id) : null;
       document.getElementById('pm-title').textContent = p ? `Edit: ${p.name}` : 'Add New Panel';
       document.getElementById('pm-id').value = p ? p.id : '';
