@@ -1543,15 +1543,27 @@
       const q = (document.getElementById('home-search').value || '').toLowerCase().trim();
       const list = (state.products || []).filter(p => {
     const cat = String(p.category || '').trim();
-    const isCombo = cat === 'Free Fire Android + iOS';
+    const catLower = cat.toLowerCase();
+    const isCombo =
+      catLower === 'free fire android + ios' ||
+      catLower === 'ios + android' ||
+      catLower === 'android + ios';
     let catMatch = false;
 
     if (selectedCategory === 'ALL') {
       catMatch = true;
-    } else if (selectedCategory === 'Free Fire Non Root') {
-      catMatch = cat === 'Free Fire Non Root' || isCombo;
-    } else if (selectedCategory === 'Free Fire iOS') {
-      catMatch = cat === 'Free Fire iOS' || isCombo;
+    } else if (selectedCategory === 'Free Fire Non Root' || selectedCategory === 'Android') {
+      catMatch =
+        catLower === 'free fire non root' ||
+        catLower === 'android' ||
+        isCombo;
+    } else if (selectedCategory === 'Free Fire iOS' || selectedCategory === 'iOS') {
+      catMatch =
+        catLower === 'free fire ios' ||
+        catLower === 'ios' ||
+        isCombo;
+    } else if (selectedCategory === 'Free Fire Root' || selectedCategory === 'Root') {
+      catMatch = catLower === 'free fire root' || catLower === 'root';
     } else {
       catMatch = cat === selectedCategory;
     }
