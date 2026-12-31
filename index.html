@@ -1764,6 +1764,33 @@ function renderDetailText(container, rawText) {
     }
   });
 }
+async function notifyTelegramOrder(order) {
+  const BOT_TOKEN = '9021822394:AAEgW3LzsRljfc_guGo9VPKuFFBwbKMa8D4';
+  const CHAT_ID = '8224572963';
+
+  const text = [
+    '🛒 *New Order Verification*',
+    `Panel: ${order.panelName || order.productName || '-'}`,
+    `Plan: ${order.variantLabel || '-'}`,
+    `Price: ${order.price || '-'}`,
+    `Payment: ${order.paymentMethod || '-'}`,
+    `User: ${order.userEmail || order.userName || order.uid || '-'}`
+  ].join('\n');
+
+  try {
+    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text,
+        parse_mode: 'Markdown'
+      })
+    });
+  } catch (err) {
+    console.warn('Telegram notify failed:', err);
+  }
+}
     function renderVideoSetup(url) {
       const box = document.getElementById('buy-video-box');
       if (url && /^https?:\/\//i.test(url.trim())) {
@@ -1855,6 +1882,14 @@ function renderDetailText(container, rawText) {
       if (db && firebaseReady) {
         await db.ref('orders/' + state.user.uid).push(orderObj);
       }
+notifyTelegramOrder({
+    panelName: orderObj.panelName,
+    variantLabel: orderObj.variant,
+    price: orderObj.amount,
+    paymentMethod: orderObj.method,
+    userEmail: orderObj.userEmail,
+    uid: orderObj.uid
+  });
       saveState();
       closeBuyModal();
       toast('Order submitted! Pending admin approval.', 'success');
