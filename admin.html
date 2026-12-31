@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TREZ PANEL OFFICIAL — Admin Dashboard</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 45%, #ffffff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .dark body {
+      background: linear-gradient(135deg, #0b1120 0%, #0f172a 50%, #1e293b 100%);
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(186, 230, 253, 0.75);
+    }
+    .dark .glass {
+      background: rgba(15, 23, 42, 0.80);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(224, 242, 254, 0.95);
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.08);
+    }
+    .dark .glass-card {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .app-layer {
+      position: relative;
+      z-index: 2;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="text-slate-800 dark:text-slate-100 transition-colors duration-300">
+
+  <!-- Subtle Slow Snowfall Canvas -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[150] flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+
+  <!-- Main Mobile-Friendly Container -->
+  <div class="app-layer max-w-md mx-auto min-h-screen flex flex-col pb-24">
+
+    <!-- 1. TOP HEADER -->
+    <header class="sticky top-0 z-40 glass px-3.5 py-2.5 flex items-center justify-between shadow-sm">
+      <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="switchTab('dashboard')">
+        <img id="hdr-admin-avatar" src="" alt="Admin" class="w-10 h-10 rounded-full object-cover ring-2 ring-sky-400/70 shrink-0" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-[13px] font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white truncate">
+              TREZ PANEL OFFICIAL
+            </h1>
+          </div>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <p class="text-[9.5px] font-semibold tracking-wider text-sky-600 dark:text-sky-400 uppercase">DIGITAL STORE</p>
+            <span class="px-1.5 py-0.2 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-[8px] font-extrabold uppercase tracking-wide">ADMIN PANEL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Dark Mode Toggle -->
+        <button onclick="toggleDarkMode()" title="Toggle Dark Mode"
+          class="w-9 h-9 rounded-full bg-sky-100/80 dark:bg-slate-800 text-slate-700 dark:text-amber-300 flex items-center justify-center hover:scale-105 active:scale-95 transition">
+          <svg id="icon-moon" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+          <svg id="icon-sun" class="w-[18px] h-[18px] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+
+        <!-- Notification Badge -->
+        <button onclick="switchTab('orders'); setOrderFilter('PENDING');" title="Pending Orders"
+          class="relative w-9 h-9 rounded-full bg-sky-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center hover:scale-105 active:scale-95 transition">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+          <span id="hdr-pending-badge" class="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-pink-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 px-3.5 pt-3.5 space-y-4">
+
+      <!-- ==================== 2. DASHBOARD OVERVIEW TAB ==================== -->
+      <section id="tab-dashboard" class="space-y-4 animate-fade">
+        <div class="rounded-3xl p-4 bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 text-white shadow-lg">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-medium text-sky-100">Total Revenue (Approved)</p>
+              <h2 id="stat-total-sales" class="text-2xl font-extrabold mt-0.5">रू 0</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-white/20 text-[10px] font-bold backdrop-blur-sm">⚡ Live</span>
+          </div>
+          <p class="text-[11px] text-sky-100/90 mt-2">Welcome back, Admin! Manage orders, users, panels &amp; QR settings.</p>
+        </div>
+
+        <!-- Stats Cards Grid -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="glass-card rounded-2xl p-3.5 border-l-4 border-l-sky-500">
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Total Users</p>
+            <p id="stat-total-users" class="text-2xl font-extrabold mt-1 text-slate-900 dark:text-white">0</p>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-[9px] font-bold">Registered</span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-3.5 border-l-4 border-l-amber-400 cursor-pointer" onclick="switchTab('orders'); setOrderFilter('PENDING');">
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Pending Orders</p>
+            <p id="stat-pending-orders" class="text-2xl font-extrabold mt-1 text-amber-500">0</p>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-[9px] font-bold">Needs Action</span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-3.5 border-l-4 border-l-emerald-500 cursor-pointer" onclick="switchTab('panels');">
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Active Panels</p>
+            <p id="stat-active-panels" class="text-2xl font-extrabold mt-1 text-emerald-500">0</p>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[9px] font-bold">Online Now</span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-3.5 border-l-4 border-l-pink-500 cursor-pointer" onclick="switchTab('users');">
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Banned Users</p>
+            <p id="stat-banned-users" class="text-2xl font-extrabold mt-1 text-pink-500">0</p>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-300 text-[9px] font-bold">Locked</span>
+          </div>
+        </div>
+
+        <!-- Quick Pending Preview -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase tracking-wide flex items-center gap-2">
+              <span class="w-1 h-4 rounded-full bg-amber-400"></span> Recent Pending Orders
+            </h3>
+            <button onclick="switchTab('orders')" class="text-[11px] font-bold text-sky-600 dark:text-sky-400">View All →</button>
+          </div>
+          <div id="dash-pending-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. ORDERS & PAYMENT VERIFICATION TAB ==================== -->
+      <section id="tab-orders" class="hidden space-y-3.5 animate-fade">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-extrabold">Orders &amp; Payments</h2>
+          <span id="orders-count-badge" class="px-2.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 text-[11px] font-bold">0 Orders</span>
+        </div>
+
+        <!-- Filter Pills -->
+        <div id="order-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="setOrderFilter('ALL')" data-f="ALL" class="order-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 bg-sky-500 text-white">All</button>
+          <button onclick="setOrderFilter('PENDING')" data-f="PENDING" class="order-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 glass-card">Pending</button>
+          <button onclick="setOrderFilter('APPROVED')" data-f="APPROVED" class="order-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 glass-card">Approved</button>
+          <button onclick="setOrderFilter('REJECTED')" data-f="REJECTED" class="order-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 glass-card">Rejected</button>
+          <button onclick="setOrderFilter('REFUNDED')" data-f="REFUNDED" class="order-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 glass-card">Refunded</button>
+        </div>
+
+        <div id="orders-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== 4. USERS MANAGEMENT TAB ==================== -->
+      <section id="tab-users" class="hidden space-y-3.5 animate-fade">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-extrabold">Users Management</h2>
+          <span id="users-count-badge" class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-[11px] font-bold">0 Users</span>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input id="user-search" type="text" oninput="renderUsers()" placeholder="Search name, email, UID, IP, or Device ID..."
+            class="w-full glass-card rounded-2xl pl-10 pr-4 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-sky-400" />
+        </div>
+
+        <div id="users-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== 5. PANELS & VARIANTS TAB ==================== -->
+      <section id="tab-panels" class="hidden space-y-3.5 animate-fade">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-extrabold">Panels &amp; Variants</h2>
+          <button onclick="openPanelModal()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white text-xs font-bold shadow-sm active:scale-95 transition">
+            + Add New Panel
+          </button>
+        </div>
+
+        <div id="panels-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== 6. QR, BANNERS & LINKS SETTINGS TAB ==================== -->
+      <section id="tab-settings" class="hidden space-y-4 animate-fade">
+        <h2 class="text-lg font-extrabold">QR, Banners &amp; Links</h2>
+
+        <!-- Store / Admin Profile -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase text-sky-600">Store / Admin Avatar</h3>
+          <div class="flex items-center gap-3">
+            <img id="set-avatar-preview" src="" class="w-14 h-14 rounded-full object-cover ring-2 ring-sky-400" />
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-xs font-bold">
+              <input type="file" accept="image/*" class="hidden" onchange="uploadSettingImage(this, 'adminAvatar')" />
+              Change Photo (Gallery)
+            </label>
+          </div>
+        </div>
+
+        <!-- eSewa QR Manager -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase text-emerald-600">eSewa QR Manager</h3>
+          <div class="flex gap-3 items-center">
+            <img id="set-esewa-preview" src="" class="w-20 h-20 object-contain rounded-xl border border-emerald-200 bg-white p-1 shrink-0" />
+            <div class="flex-1 space-y-2 text-xs">
+              <input id="set-esewa-name" type="text" placeholder="Account Name" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
+              <input id="set-esewa-number" type="text" placeholder="eSewa Number" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
+            </div>
+          </div>
+          <label class="block cursor-pointer text-center py-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+            <input type="file" accept="image/*" class="hidden" onchange="uploadSettingImage(this, 'esewaQR')" />
+            Upload New eSewa QR (Gallery)
+          </label>
+        </div>
+
+        <!-- Bank QR Manager -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase text-blue-600">Bank QR Manager</h3>
+          <div class="flex gap-3 items-center">
+            <img id="set-bank-preview" src="" class="w-20 h-20 object-contain rounded-xl border border-blue-200 bg-white p-1 shrink-0" />
+            <div class="flex-1 space-y-2 text-xs">
+              <input id="set-bank-name" type="text" placeholder="Bank Name" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
+              <input id="set-bank-number" type="text" placeholder="Account Number" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
+            </div>
+          </div>
+          <label class="block cursor-pointer text-center py-2 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-xs font-bold">
+            <input type="file" accept="image/*" class="hidden" onchange="uploadSettingImage(this, 'bankQR')" />
+            Upload New Bank QR (Gallery)
+          </label>
+        </div>
+
+        <!-- Sliding Banners Manager -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase text-purple-600">Sliding Banners Manager</h3>
+          <div class="flex gap-2">
+            <input id="set-new-banner" type="url" placeholder="Paste banner image URL..." class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs" />
+            <button onclick="addBannerUrl()" class="px-3 py-2 rounded-xl bg-purple-500 text-white text-xs font-bold">Add</button>
+          </div>
+          <label class="block cursor-pointer text-center py-2 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 text-xs font-bold">
+            <input type="file" accept="image/*" class="hidden" onchange="addBannerFile(this)" />
+            + Upload Banner from Gallery
+          </label>
+          <div id="set-banners-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Social & Popup Links -->
+        <div class="glass-card rounded-2xl p-4 space-y-3 text-xs">
+          <h3 class="text-xs font-extrabold uppercase text-pink-600">Social &amp; Popup Links</h3>
+          <div>
+            <label class="font-bold text-slate-500">WhatsApp Chat / Channel Link</label>
+            <input id="set-wa-link" type="url" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-500">TikTok Profile Link</label>
+            <input id="set-tt-link" type="url" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-500">Official WhatsApp Group Popup Link</label>
+            <input id="set-wa-group" type="url" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
+          </div>
+          <label class="flex items-center justify-between pt-1 cursor-pointer">
+            <span class="font-bold">Enable Startup WhatsApp Popup</span>
+            <input id="set-popup-enabled" type="checkbox" class="w-5 h-5 accent-sky-500 rounded" />
+          </label>
+          <button onclick="saveSettings()" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-sm shadow-md">
+            Save All Settings
+          </button>
+        </div>
+
+        <!-- Firebase Realtime Sync Indicator -->
+        <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between text-xs border-dashed border-sky-400">
+          <div>
+            <p class="font-extrabold text-sky-600 dark:text-sky-400">🔥 Firebase Realtime DB Sync</p>
+            <p id="fb-sync-status" class="text-[10px] text-slate-500 font-mono truncate max-w-[210px]">Waiting for FIREBASE_CONFIG</p>
+          </div>
+          <span id="fb-sync-badge" class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-[9px] font-bold">LOCAL</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- 7. STICKY BOTTOM NAVIGATION BAR -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[94%] max-w-md z-40 glass rounded-full px-2 py-2 shadow-xl flex items-center justify-around">
+    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span class="text-[10px] font-bold">Dashboard</span>
+    </button>
+    <button onclick="switchTab('orders')" id="nav-orders" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full text-slate-500 dark:text-slate-400 transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      <span class="text-[10px] font-bold">Orders</span>
+    </button>
+    <button onclick="switchTab('users')" id="nav-users" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full text-slate-500 dark:text-slate-400 transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      <span class="text-[10px] font-bold">Users</span>
+    </button>
+    <button onclick="switchTab('panels')" id="nav-panels" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full text-slate-500 dark:text-slate-400 transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+      <span class="text-[10px] font-bold">Panels</span>
+    </button>
+    <button onclick="switchTab('settings')" id="nav-settings" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full text-slate-500 dark:text-slate-400 transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span class="text-[10px] font-bold">Settings</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Payment Screenshot Preview Modal -->
+  <div id="proof-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" onclick="this.classList.add('hidden')">
+    <div class="relative max-w-sm w-full glass-card rounded-3xl p-3 space-y-2 animate-fade" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-1">
+        <span class="text-xs font-extrabold">Payment Screenshot</span>
+        <button onclick="document.getElementById('proof-modal').classList.add('hidden')" class="w-7 h-7 rounded-full bg-slate-200 dark:bg-slate-800 text-xs font-bold">✕</button>
+      </div>
+      <img id="proof-modal-img" src="" class="w-full max-h-[70vh] object-contain rounded-2xl bg-white" />
+    </div>
+  </div>
+
+  <!-- Approve & Send Key Modal -->
+  <div id="approve-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl p-5 w-full max-w-xs space-y-3 animate-fade">
+      <h3 class="text-sm font-extrabold text-emerald-600">Approve &amp; Send Key</h3>
+      <p id="approve-order-info" class="text-xs text-slate-500"></p>
+      <input id="approve-key-input" type="text" placeholder="Paste manual license key..." class="w-full rounded-xl border border-emerald-300 bg-white dark:bg-slate-900 px-3 py-2.5 text-xs font-mono font-bold" />
+      <div class="flex gap-2">
+        <button onclick="document.getElementById('approve-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Cancel</button>
+        <button onclick="confirmApprove()" class="flex-1 py-2 rounded-xl bg-emerald-500 text-white text-xs font-bold">Confirm &amp; Deliver</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reject Order Modal -->
+  <div id="reject-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl p-5 w-full max-w-xs space-y-3 animate-fade">
+      <h3 class="text-sm font-extrabold text-pink-600">Reject Order</h3>
+      <input id="reject-reason-input" type="text" placeholder="Optional reason (e.g. Invalid screenshot)" class="w-full rounded-xl border border-pink-300 bg-white dark:bg-slate-900 px-3 py-2.5 text-xs" />
+      <div class="flex gap-2">
+        <button onclick="document.getElementById('reject-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Cancel</button>
+        <button onclick="confirmReject()" class="flex-1 py-2 rounded-xl bg-pink-500 text-white text-xs font-bold">Reject Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manual User Check Modal -->
+  <div id="user-modal" class="hidden fixed inset-0 z-[95] overflow-y-auto bg-slate-950/65 backdrop-blur-sm p-3 flex items-start justify-center">
+    <div class="glass-card rounded-3xl p-4 w-full max-w-md my-4 space-y-4 animate-fade">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-2.5">
+        <h3 class="text-sm font-extrabold">Manual User Check</h3>
+        <button onclick="document.getElementById('user-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">✕</button>
+      </div>
+      <div id="user-modal-body" class="space-y-3.5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Panel Modal -->
+  <div id="panel-modal" class="hidden fixed inset-0 z-[95] overflow-y-auto bg-slate-950/65 backdrop-blur-sm p-3 flex items-start justify-center">
+    <div class="glass-card rounded-3xl p-4 w-full max-w-md my-4 space-y-3.5 animate-fade">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-2.5">
+        <h3 id="pm-title" class="text-sm font-extrabold">Add New Panel</h3>
+        <button onclick="document.getElementById('panel-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">✕</button>
+      </div>
+      <input type="hidden" id="pm-id" value="" />
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="font-bold text-slate-500">Panel Name</label>
+          <input id="pm-name" type="text" placeholder="e.g. Drip Wire Android" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-bold text-slate-500">Category</label>
+            <input id="pm-cat" type="text" placeholder="Free Fire Non Root" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-500">Status</label>
+            <select id="pm-status" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold">
+              <option value="ONLINE">🟢 Online</option>
+              <option value="MAINTENANCE">🟡 Maintenance</option>
+              <option value="OFFLINE">🔴 Offline</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-bold text-slate-500">Image URL / Upload</label>
+            <div class="flex gap-1 mt-1">
+              <input id="pm-image" type="text" placeholder="URL" class="flex-1 min-w-0 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-2" />
+              <label class="px-2.5 py-2 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-700 cursor-pointer shrink-0">
+                <input type="file" accept="image/*" class="hidden" onchange="uploadPanelImg(this)" />📷
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="font-bold text-slate-500">Video Setup URL</label>
+            <input id="pm-video" type="url" placeholder="https://youtube.com/embed/..." class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
+          </div>
+        </div>
+        <div>
+          <label class="font-bold text-slate-500">First-Time Notice Text</label>
+          <textarea id="pm-notice" rows="2" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2"></textarea>
+        </div>
+
+        <!-- 4-Tab Panel Details -->
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="font-bold text-slate-500">Rules</label><textarea id="pm-rules" rows="2" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5"></textarea></div>
+          <div><label class="font-bold text-slate-500">Details</label><textarea id="pm-details" rows="2" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5"></textarea></div>
+          <div><label class="font-bold text-slate-500">Setup</label><textarea id="pm-setup" rows="2" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5"></textarea></div>
+          <div><label class="font-bold text-slate-500">Links</label><textarea id="pm-links" rows="2" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5"></textarea></div>
+        </div>
+
+        <!-- Dynamic Variants List -->
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-700 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="font-extrabold uppercase text-sky-600">Variants (Online / Out of Stock)</label>
+            <button type="button" onclick="addPmVariant()" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-white text-[11px] font-bold">+ Add Variant</button>
+          </div>
+          <div id="pm-variants-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+      <div class="flex gap-2 pt-2 border-t border-slate-200 dark:border-slate-700">
+        <button onclick="document.getElementById('panel-modal').classList.add('hidden')" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Cancel</button>
+        <button onclick="savePanelModal()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white text-xs font-extrabold shadow-md">Save Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDK (Realtime Database Sync — No Login Required) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script>
+    /* =====================================================================
+       FIREBASE CONFIG (MUST MATCH USER STOREFRONT)
+       Replace placeholder values with your Firebase Console config.
+    ===================================================================== */
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDVAXWXn29n8KrGPxgYtRX-TamF7Y7MSD0",
+  authDomain: "trezxpanel.firebaseapp.com",
+  projectId: "trezxpanel",
+  storageBucket: "trezxpanel.firebasestorage.app",
+  messagingSenderId: "374607550998",
+  appId: "1:374607550998:web:5e80f92f05d2f1f282f337",
+    };
+
+    const STORAGE_KEY = 'trez_admin_dashboard_v1';
+
+    const DEFAULT_DATA = {
+      settings: {
+        adminAvatar: 'https://placehold.co/120x120/0ea5e9/ffffff?text=TREZ',
+        esewaQR: 'https://placehold.co/240x240/10b981/ffffff?text=eSewa+QR',
+        esewaName: '',
+        esewaNumber: '',
+        bankQR: 'https://placehold.co/240x240/0284c7/ffffff?text=Bank+QR',
+        bankName: '',
+        bankNumber: '',
+        waLink: '',
+        ttLink: '',
+        waGroup: '',
+        popupEnabled: true,
+        banners: []
+      },
+      users: [],
+      orders: [],
+      panels: []
+    };
+
+    let firebaseReady = false;
+    let fbDb = null;
+
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(FIREBASE_CONFIG);
+      }
+      fbDb = firebase.database();
+      firebaseReady = !FIREBASE_CONFIG.apiKey.startsWith('YOUR_');
+    } catch (e) {
+      firebaseReady = false;
+    }
+
+    let db = loadDB();
+    let orderFilter = 'ALL';
+    let activeOrderId = null;
+    let activeUserId = null;
+    let pmVariants = [];
+
+    function loadDB() {
+      try {
+        const s = localStorage.getItem(STORAGE_KEY);
+        if (s) {
+          const parsed = JSON.parse(s);
+          return Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), parsed, {
+            settings: Object.assign({}, DEFAULT_DATA.settings, parsed.settings || {}),
+            users: Array.isArray(parsed.users) ? parsed.users : [],
+            orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+            panels: Array.isArray(parsed.panels) ? parsed.panels : []
+          });
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+    function saveDB() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+    }
+    function syncPath(path, val) {
+      saveDB();
+      if (fbDb && firebaseReady) {
+        fbDb.ref(path).set(val).catch(() => {});
+      }
+    }
+
+    function updateFirebaseIndicator() {
+      const statusEl = document.getElementById('fb-sync-status');
+      const badgeEl = document.getElementById('fb-sync-badge');
+      if (!statusEl || !badgeEl) return;
+      if (fbDb && firebaseReady) {
+        statusEl.textContent = FIREBASE_CONFIG.projectId || 'Connected';
+        badgeEl.textContent = 'LIVE';
+        badgeEl.className = 'px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[9px] font-bold';
+      } else {
+        statusEl.textContent = 'Waiting for FIREBASE_CONFIG';
+        badgeEl.textContent = 'LOCAL';
+        badgeEl.className = 'px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-[9px] font-bold';
+      }
+    }
+
+    function initFirebaseListeners() {
+      updateFirebaseIndicator();
+      if (!fbDb || !firebaseReady) return;
+
+      fbDb.ref('settings').on('value', (snap) => {
+        if (snap.exists()) {
+          db.settings = Object.assign({}, DEFAULT_DATA.settings, snap.val());
+          saveDB();
+          renderDashboard();
+          if (!document.getElementById('tab-settings').classList.contains('hidden')) renderSettings();
+        }
+      });
+
+      fbDb.ref('products').on('value', (snap) => {
+        if (snap.exists()) {
+          const val = snap.val();
+          db.panels = Array.isArray(val) ? val : Object.values(val);
+          saveDB();
+          renderDashboard();
+          if (!document.getElementById('tab-panels').classList.contains('hidden')) renderPanels();
+        }
+      });
+
+      fbDb.ref('users').on('value', (snap) => {
+        if (snap.exists()) {
+          const val = snap.val();
+          const raw = Array.isArray(val) ? val : Object.entries(val).map(([k, v]) => Object.assign({ id: k }, v));
+          db.users = raw.map(u => ({
+            id: u.id || u.uid || '',
+            uid: u.uid || u.id || '',
+            name: u.name || 'User',
+            email: u.email || '',
+            avatar: u.avatar || 'https://placehold.co/100x100/38bdf8/ffffff?text=U',
+            wallet: Number(u.wallet ?? u.balance ?? 0),
+            totalSpent: Number(u.totalSpent || 0),
+            ip: u.ip || '-',
+            deviceId: u.deviceId || '-',
+            tier: u.tier || 'Regular',
+            banned: !!u.banned,
+            banAccount: !!u.banAccount,
+            banIP: !!u.banIP,
+            banDevice: !!u.banDevice
+          }));
+          saveDB();
+          renderDashboard();
+          if (!document.getElementById('tab-users').classList.contains('hidden')) renderUsers();
+        }
+      });
+
+      fbDb.ref('orders').on('value', (snap) => {
+        if (snap.exists()) {
+          const val = snap.val();
+          const list = [];
+          Object.entries(val).forEach(([uidOrKey, entry]) => {
+            if (entry && typeof entry === 'object' && !entry.panelName && !entry.type) {
+              Object.entries(entry).forEach(([pushKey, o]) => {
+                if (o && typeof o === 'object') {
+                  list.push(Object.assign({ _uid: uidOrKey, _key: pushKey, userId: o.userId || o.uid || uidOrKey, price: Number(o.price ?? o.amount ?? 0) }, o));
+                }
+              });
+            } else if (entry && typeof entry === 'object') {
+              list.push(Object.assign({ _key: uidOrKey, userId: entry.userId || entry.uid || '', price: Number(entry.price ?? entry.amount ?? 0) }, entry));
+            }
+          });
+          db.orders = list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          saveDB();
+          renderDashboard();
+          if (!document.getElementById('tab-orders').classList.contains('hidden')) renderOrders();
+        }
+      });
+    }
+
+    function toast(msg, type = 'info') {
+      const el = document.createElement('div');
+      const cls = type === 'success' ? 'bg-emerald-500' : type === 'error' ? 'bg-pink-500' : 'bg-slate-900 dark:bg-sky-600';
+      el.className = `${cls} text-white px-4 py-2.5 rounded-2xl text-xs font-bold shadow-xl text-center animate-fade`;
+      el.textContent = msg;
+      document.getElementById('toast-container').appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }
+
+    function toggleDarkMode() {
+      const d = document.documentElement.classList.toggle('dark');
+      document.getElementById('icon-moon').classList.toggle('hidden', d);
+      document.getElementById('icon-sun').classList.toggle('hidden', !d);
+    }
+
+    function switchTab(tab) {
+      ['dashboard', 'orders', 'users', 'panels', 'settings'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('nav-' + t);
+        btn.className = t === tab
+          ? 'flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 transition'
+          : 'flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full text-slate-500 dark:text-slate-400 transition';
+      });
+      if (tab === 'dashboard') renderDashboard();
+      if (tab === 'orders') renderOrders();
+      if (tab === 'users') renderUsers();
+      if (tab === 'panels') renderPanels();
+      if (tab === 'settings') renderSettings();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== DASHBOARD ====================
+    function renderDashboard() {
+      document.getElementById('hdr-admin-avatar').src = db.settings.adminAvatar;
+      const pending = db.orders.filter(o => o.status === 'PENDING');
+      const totalSales = db.orders.filter(o => o.status === 'APPROVED').reduce((s, o) => s + Number(o.price ?? o.amount ?? 0), 0);
+      const activePanels = db.panels.filter(p => p.status === 'ONLINE').length;
+      const bannedUsers = db.users.filter(u => u.banned).length;
+
+      document.getElementById('hdr-pending-badge').textContent = pending.length;
+      document.getElementById('stat-total-users').textContent = db.users.length;
+      document.getElementById('stat-pending-orders').textContent = pending.length;
+      document.getElementById('stat-total-sales').textContent = `रू ${totalSales.toLocaleString()}`;
+      document.getElementById('stat-active-panels').textContent = activePanels;
+      document.getElementById('stat-banned-users').textContent = bannedUsers;
+
+      const list = document.getElementById('dash-pending-list');
+      if (!pending.length) {
+        list.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">All caught up! No pending orders.</p>`;
+        return;
+      }
+      list.innerHTML = pending.slice(0, 3).map(o => {
+        const u = db.users.find(x => x.id === o.userId || x.uid === o.userId || x.email === o.userEmail) || { name: o.userEmail || 'User', email: '' };
+        return `<div class="flex items-center justify-between bg-sky-50/70 dark:bg-slate-800/70 p-2.5 rounded-xl text-xs">
+          <div class="min-w-0">
+            <p class="font-extrabold truncate">${o.panelName} (${o.variant})</p>
+            <p class="text-[10px] text-slate-500">${o.id} • ${u.name} • ${o.method}</p>
+          </div>
+          <button onclick="openApproveModal('${o.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 text-white text-[10px] font-bold shrink-0">Verify</button>
+        </div>`;
+      }).join('');
+    }
+
+    // ==================== ORDERS ====================
+    function setOrderFilter(f) {
+      orderFilter = f;
+      document.querySelectorAll('.order-filter-btn').forEach(b => {
+        const active = b.dataset.f === f;
+        b.className = active
+          ? 'order-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 bg-sky-500 text-white'
+          : 'order-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 glass-card';
+      });
+      renderOrders();
+    }
+    function renderOrders() {
+      const filtered = orderFilter === 'ALL' ? db.orders : db.orders.filter(o => o.status === orderFilter);
+      document.getElementById('orders-count-badge').textContent = `${filtered.length} Orders`;
+      const c = document.getElementById('orders-list');
+      if (!filtered.length) {
+        c.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-xs text-slate-400">No orders in this filter.</div>`;
+        return;
+      }
+      c.innerHTML = filtered.map(o => {
+        const u = db.users.find(x => x.id === o.userId || x.uid === o.userId || x.email === o.userEmail) || { name: o.userEmail || 'User', email: o.userEmail || '', avatar: 'https://placehold.co/100x100/38bdf8/ffffff?text=U' };
+        const amt = Number(o.price ?? o.amount ?? 0);
+        const stBadge = o.status === 'APPROVED' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+          : o.status === 'PENDING' ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'
+          : o.status === 'REFUNDED' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300'
+          : 'bg-pink-100 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300';
+        return `<div class="glass-card rounded-2xl p-3.5 space-y-2.5 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <img src="${u.avatar}" class="w-8 h-8 rounded-full object-cover shrink-0" />
+              <div class="min-w-0">
+                <p class="font-extrabold truncate">${u.name} <span class="text-slate-400 font-normal">${o.id}</span></p>
+                <p class="text-[10px] text-slate-500 truncate">${u.email}</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold shrink-0 ${stBadge}">${o.status}</span>
+          </div>
+          <div class="bg-sky-50/70 dark:bg-slate-800/70 rounded-xl p-2.5 flex justify-between items-center">
+            <div>
+              <p class="font-bold">${o.panelName} — <span class="text-sky-600 dark:text-sky-400">${o.variant}</span></p>
+              <p class="text-[10px] text-slate-500 mt-0.5">${o.method} • ${o.date}</p>
+            </div>
+            <span class="text-sm font-extrabold text-sky-600 dark:text-sky-400">रू ${amt}</span>
+          </div>
+          ${o.proof ? `<button onclick="previewProof('${o.proof}')" class="w-full py-1.5 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 font-bold text-[11px]">🖼 View Payment Screenshot</button>` : ''}
+          ${o.key ? `<div class="text-[10px] font-mono bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 px-2.5 py-1.5 rounded-lg">Key: ${o.key}</div>` : ''}
+          ${o.reason ? `<div class="text-[10px] text-pink-600 dark:text-pink-400">Reason: ${o.reason}</div>` : ''}
+          ${o.status === 'PENDING' ? `
+            <div class="grid grid-cols-3 gap-1.5 pt-1">
+              <button onclick="openApproveModal('${o.id}')" class="py-2 rounded-xl bg-emerald-500 text-white text-[10px] font-bold">Approve &amp; Key</button>
+              <button onclick="openRejectModal('${o.id}')" class="py-2 rounded-xl bg-pink-500 text-white text-[10px] font-bold">Reject</button>
+              <button onclick="refundOrder('${o.id}')" class="py-2 rounded-xl bg-purple-500 text-white text-[10px] font-bold">Refund Wallet</button>
+            </div>
+          ` : ''}
+        </div>`;
+      }).join('');
+    }
+    function previewProof(src) {
+      document.getElementById('proof-modal-img').src = src;
+      document.getElementById('proof-modal').classList.remove('hidden');
+    }
+    function openApproveModal(id) {
+      activeOrderId = id;
+      const o = db.orders.find(x => x.id === id);
+      const amt = Number(o.price ?? o.amount ?? 0);
+      document.getElementById('approve-order-info').textContent = `${o.id} • ${o.panelName} (${o.variant}) • रू ${amt}`;
+      document.getElementById('approve-key-input').value = '';
+      document.getElementById('approve-modal').classList.remove('hidden');
+    }
+    function confirmApprove() {
+      const key = document.getElementById('approve-key-input').value.trim();
+      if (!key) { toast('Please enter license key!', 'error'); return; }
+      const o = db.orders.find(x => x.id === activeOrderId);
+      const amt = Number(o.price ?? o.amount ?? 0);
+      o.status = 'APPROVED';
+      o.key = key;
+      if (o.type === 'TOPUP') {
+        const u = db.users.find(x => x.id === o.userId || x.uid === o.userId || x.email === o.userEmail);
+        if (u) {
+          u.wallet = Number(u.wallet || 0) + amt;
+          syncPath(`users/${u.id}/balance`, u.wallet);
+          syncPath(`users/${u.id}/wallet`, u.wallet);
+        }
+      } else {
+        const u = db.users.find(x => x.id === o.userId || x.uid === o.userId || x.email === o.userEmail);
+        if (u) {
+          u.totalSpent = Number(u.totalSpent || 0) + amt;
+          syncPath(`users/${u.id}/totalSpent`, u.totalSpent);
+        }
+      }
+      if (o._uid && o._key) {
+        syncPath(`orders/${o._uid}/${o._key}/status`, 'APPROVED');
+        syncPath(`orders/${o._uid}/${o._key}/key`, key);
+      }
+      saveDB();
+      document.getElementById('approve-modal').classList.add('hidden');
+      renderOrders(); renderDashboard();
+      toast('Order Approved & Key Sent!', 'success');
+    }
+    function openRejectModal(id) {
+      activeOrderId = id;
+      document.getElementById('reject-reason-input').value = '';
+      document.getElementById('reject-modal').classList.remove('hidden');
+    }
+    function confirmReject() {
+      const o = db.orders.find(x => x.id === activeOrderId);
+      o.status = 'REJECTED';
+      o.reason = document.getElementById('reject-reason-input').value.trim() || 'Rejected by admin';
+      if (o._uid && o._key) {
+        syncPath(`orders/${o._uid}/${o._key}/status`, 'REJECTED');
+        syncPath(`orders/${o._uid}/${o._key}/reason`, o.reason);
+      }
+      saveDB();
+      document.getElementById('reject-modal').classList.add('hidden');
+      renderOrders(); renderDashboard();
+      toast('Order Rejected', 'error');
+    }
+    function refundOrder(id) {
+      const o = db.orders.find(x => x.id === id);
+      if (!o || o.status === 'REFUNDED') return;
+      const amt = Number(o.price ?? o.amount ?? 0);
+      o.status = 'REFUNDED';
+      const u = db.users.find(x => x.id === o.userId || x.uid === o.userId || x.email === o.userEmail);
+      if (u) {
+        u.wallet = Number(u.wallet || 0) + amt;
+        syncPath(`users/${u.id}/balance`, u.wallet);
+        syncPath(`users/${u.id}/wallet`, u.wallet);
+      }
+      if (o._uid && o._key) {
+        syncPath(`orders/${o._uid}/${o._key}/status`, 'REFUNDED');
+      }
+      saveDB();
+      renderOrders(); renderDashboard();
+      toast(`Refunded रू ${amt} to ${u ? u.name : 'user'}'s wallet!`, 'success');
+    }
+
+    // ==================== USERS ====================
+    function renderUsers() {
+      const q = (document.getElementById('user-search').value || '').toLowerCase().trim();
+      const filtered = db.users.filter(u =>
+        (u.name || '').toLowerCase().includes(q) ||
+        (u.email || '').toLowerCase().includes(q) ||
+        String(u.uid || '').includes(q) ||
+        String(u.ip || '').includes(q) ||
+        String(u.deviceId || '').toLowerCase().includes(q)
+      );
+      document.getElementById('users-count-badge').textContent = `${filtered.length} Users`;
+      if (!filtered.length) {
+        document.getElementById('users-list').innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-xs text-slate-400">No users found.</div>`;
+        return;
+      }
+      document.getElementById('users-list').innerHTML = filtered.map(u => {
+        const orderCount = db.orders.filter(o => o.userId === u.id || o.userEmail === u.email).length;
+        return `<div onclick="openUserModal('${u.id}')" class="glass-card rounded-2xl p-3.5 text-xs space-y-2.5 cursor-pointer hover:scale-[1.01] transition">
+          <div class="flex items-center gap-3">
+            <img src="${u.avatar}" class="w-12 h-12 rounded-full object-cover ring-2 ${u.banned ? 'ring-pink-500' : 'ring-sky-400'}" />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-extrabold truncate">${u.name}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold ${u.tier === 'Reseller' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300' : 'bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300'}">${u.tier}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold ${u.banned ? 'bg-pink-100 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'}">${u.banned ? 'BANNED' : 'ACTIVE'}</span>
+              </div>
+              <p class="text-[10px] text-slate-500 truncate">${u.email} • UID: ${u.uid}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 bg-sky-50/70 dark:bg-slate-800/70 rounded-xl p-2 text-center">
+            <div><p class="text-[9px] text-slate-400">Wallet</p><p class="font-extrabold text-sky-600 dark:text-sky-400">रू ${u.wallet}</p></div>
+            <div><p class="text-[9px] text-slate-400">Orders</p><p class="font-extrabold">${orderCount}</p></div>
+            <div><p class="text-[9px] text-slate-400">Spent</p><p class="font-extrabold">रू ${u.totalSpent}</p></div>
+          </div>
+          <div class="flex justify-between text-[9px] font-mono text-slate-400">
+            <span>IP: ${u.ip}</span><span>Device: ${u.deviceId}</span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    function openUserModal(id) {
+      activeUserId = id;
+      const u = db.users.find(x => x.id === id);
+      if (!u) return;
+      const userOrders = db.orders.filter(o => o.userId === id || o.userEmail === u.email);
+      document.getElementById('user-modal-body').innerHTML = `
+        <div class="flex items-center gap-3">
+          <img src="${u.avatar}" class="w-12 h-12 rounded-full object-cover ring-2 ring-sky-400" />
+          <div>
+            <p class="font-extrabold text-sm">${u.name}</p>
+            <p class="text-[11px] text-slate-500">${u.email} • UID ${u.uid}</p>
+          </div>
+        </div>
+        <div class="bg-sky-50 dark:bg-slate-800 rounded-2xl p-3 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="font-bold">Wallet Balance</span>
+            <span class="text-base font-extrabold text-sky-600">रू ${u.wallet}</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="um-wallet-amt" type="number" placeholder="Amount NPR" class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5" />
+            <button onclick="adjustUserWallet(1)" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-white font-bold">+ Add</button>
+            <button onclick="adjustUserWallet(-1)" class="px-3 py-1.5 rounded-xl bg-pink-500 text-white font-bold">- Deduct</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between bg-purple-50 dark:bg-purple-900/20 p-3 rounded-2xl">
+          <span class="font-bold">User Tier: <span class="text-purple-600">${u.tier}</span></span>
+          <button onclick="toggleUserTier()" class="px-3 py-1.5 rounded-xl bg-purple-500 text-white font-bold text-[11px]">Switch to ${u.tier === 'Regular' ? 'Reseller' : 'Regular'}</button>
+        </div>
+        <div class="bg-pink-50 dark:bg-pink-900/20 p-3 rounded-2xl space-y-2">
+          <p class="font-extrabold text-pink-600 uppercase text-[10px]">Ban Controls</p>
+          <label class="flex items-center justify-between"><span>Account Ban (${u.email})</span><input type="checkbox" ${u.banAccount ? 'checked' : ''} onchange="toggleBanFlag('banAccount', this.checked)" class="w-4 h-4 accent-pink-500" /></label>
+          <label class="flex items-center justify-between"><span>IP Ban (${u.ip})</span><input type="checkbox" ${u.banIP ? 'checked' : ''} onchange="toggleBanFlag('banIP', this.checked)" class="w-4 h-4 accent-pink-500" /></label>
+          <label class="flex items-center justify-between"><span>Device ID Ban (${u.deviceId})</span><input type="checkbox" ${u.banDevice ? 'checked' : ''} onchange="toggleBanFlag('banDevice', this.checked)" class="w-4 h-4 accent-pink-500" /></label>
+        </div>
+        <div class="space-y-1.5">
+          <p class="font-extrabold uppercase text-[10px] text-slate-500">Order &amp; Transaction History (${userOrders.length})</p>
+          ${userOrders.length ? userOrders.map(o => `<div class="bg-slate-100 dark:bg-slate-800 p-2 rounded-xl flex justify-between">
+            <span>${o.id} • ${o.panelName} (${o.variant})</span>
+            <span class="font-bold">${o.status} • रू ${Number(o.price ?? o.amount ?? 0)}</span>
+          </div>`).join('') : '<p class="text-slate-400">No orders yet.</p>'}
+        </div>
+      `;
+      document.getElementById('user-modal').classList.remove('hidden');
+    }
+    function adjustUserWallet(dir) {
+      const amt = parseFloat(document.getElementById('um-wallet-amt').value) || 0;
+      if (amt <= 0) return;
+      const u = db.users.find(x => x.id === activeUserId);
+      u.wallet = Math.max(0, Number(u.wallet || 0) + dir * amt);
+      syncPath(`users/${u.id}/balance`, u.wallet);
+      syncPath(`users/${u.id}/wallet`, u.wallet);
+      saveDB();
+      openUserModal(activeUserId); renderUsers(); renderDashboard();
+      toast(`Wallet ${dir > 0 ? 'added' : 'deducted'} रू ${amt}`, 'success');
+    }
+    function toggleUserTier() {
+      const u = db.users.find(x => x.id === activeUserId);
+      u.tier = u.tier === 'Regular' ? 'Reseller' : 'Regular';
+      syncPath(`users/${u.id}/tier`, u.tier);
+      saveDB();
+      openUserModal(activeUserId); renderUsers();
+      toast(`User is now ${u.tier}`, 'info');
+    }
+    function toggleBanFlag(flag, val) {
+      const u = db.users.find(x => x.id === activeUserId);
+      u[flag] = val;
+      u.banned = u.banAccount || u.banIP || u.banDevice;
+      syncPath(`users/${u.id}/${flag}`, val);
+      syncPath(`users/${u.id}/banned`, u.banned);
+      saveDB();
+      renderUsers(); renderDashboard();
+      toast(u.banned ? 'User ban updated!' : 'User unbanned!', u.banned ? 'error' : 'success');
+    }
+
+    // ==================== PANELS & VARIANTS ====================
+    function renderPanels() {
+      if (!db.panels.length) {
+        document.getElementById('panels-list').innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-xs text-slate-400">No panels yet. Tap "+ Add New Panel".</div>`;
+        return;
+      }
+      document.getElementById('panels-list').innerHTML = db.panels.map((p, idx) => {
+        const stColor = p.status === 'ONLINE' ? 'bg-emerald-500' : p.status === 'MAINTENANCE' ? 'bg-amber-400' : 'bg-pink-500';
+        const vars = p.variants || [];
+        return `<div class="glass-card rounded-2xl p-3.5 space-y-3 text-xs">
+          <div class="flex items-center gap-3">
+            <img src="${p.image}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0 flex-1">
+              <p class="font-extrabold truncate">${p.name}</p>
+              <p class="text-[10px] text-slate-500">${p.category}</p>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-white text-[9px] font-bold ${stColor}">${p.status}</span>
+            </div>
+          </div>
+          <!-- Quick Variant Status Toggles -->
+          <div class="space-y-1.5 bg-sky-50/70 dark:bg-slate-800/70 p-2.5 rounded-xl">
+            <p class="text-[9px] font-extrabold uppercase text-slate-400">Quick Variant Stock Toggle</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${vars.map((v, vi) => {
+                const isOn = v.status === 'ONLINE';
+                return `<button onclick="toggleVariantStock('${p.id}', ${vi})"
+                  class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition border ${isOn ? 'bg-emerald-100 border-emerald-300 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-pink-100 border-pink-300 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300'}">
+                  ${v.label}: ${isOn ? 'ON' : 'OUT'}
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="cyclePanelStatus('${p.id}')" class="py-1.5 rounded-xl bg-amber-400 text-slate-900 font-bold text-[10px]">Toggle Status</button>
+            <button onclick="openPanelModal('${p.id}')" class="py-1.5 rounded-xl bg-sky-500 text-white font-bold text-[10px]">Edit</button>
+            <button onclick="deletePanel(${idx})" class="py-1.5 rounded-xl bg-pink-500 text-white font-bold text-[10px]">Delete</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    function deletePanel(idx) {
+      db.panels.splice(idx, 1);
+      syncPath('products', db.panels);
+      renderPanels(); renderDashboard();
+      toast('Panel deleted!', 'info');
+    }
+    function toggleVariantStock(panelId, vIdx) {
+      const p = db.panels.find(x => x.id === panelId);
+      const v = p.variants[vIdx];
+      v.status = v.status === 'ONLINE' ? 'OUT_OF_STOCK' : 'ONLINE';
+      syncPath('products', db.panels);
+      renderPanels();
+      toast(`${p.name} (${v.label}) → ${v.status === 'ONLINE' ? 'Online' : 'Out of Stock'}`, 'info');
+    }
+    function cyclePanelStatus(id) {
+      const p = db.panels.find(x => x.id === id);
+      p.status = p.status === 'ONLINE' ? 'MAINTENANCE' : p.status === 'MAINTENANCE' ? 'OFFLINE' : 'ONLINE';
+      syncPath('products', db.panels);
+      renderPanels(); renderDashboard();
+      toast(`${p.name} set to ${p.status}`, 'info');
+    }
+    function openPanelModal(id = '') {
+      const p = id ? db.panels.find(x => x.id === id) : null;
+      document.getElementById('pm-title').textContent = p ? `Edit: ${p.name}` : 'Add New Panel';
+      document.getElementById('pm-id').value = p ? p.id : '';
+      document.getElementById('pm-name').value = p ? p.name : '';
+      document.getElementById('pm-cat').value = p ? p.category : 'Free Fire Non Root';
+      document.getElementById('pm-status').value = p ? p.status : 'ONLINE';
+      document.getElementById('pm-image').value = p ? p.image : '';
+      document.getElementById('pm-video').value = p ? p.videoUrl : '';
+      document.getElementById('pm-notice').value = p ? p.notice : '';
+      document.getElementById('pm-rules').value = p ? p.rules : '';
+      document.getElementById('pm-details').value = p ? p.details : '';
+      document.getElementById('pm-setup').value = p ? p.setup : '';
+      document.getElementById('pm-links').value = p ? p.links : '';
+      pmVariants = p ? JSON.parse(JSON.stringify(p.variants || [])) : [{ label: '1 Day', price: 100, resellerPrice: 80, status: 'ONLINE' }];
+      renderPmVariants();
+      document.getElementById('panel-modal').classList.remove('hidden');
+    }
+    function uploadPanelImg(input) {
+      const f = input.files && input.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = e => document.getElementById('pm-image').value = e.target.result; r.readAsDataURL(f);
+    }
+    function renderPmVariants() {
+      document.getElementById('pm-variants-list').innerHTML = pmVariants.map((v, i) => `
+        <div class="bg-sky-50 dark:bg-slate-800 p-2 rounded-xl space-y-1.5 border border-sky-200 dark:border-slate-700">
+          <div class="flex gap-1.5">
+            <input type="text" value="${v.label}" oninput="pmVariants[${i}].label=this.value" placeholder="Label" class="flex-1 min-w-0 rounded-lg border px-2 py-1 text-[11px] font-bold bg-white dark:bg-slate-900" />
+            <button type="button" onclick="pmVariants.splice(${i},1); renderPmVariants();" class="px-2 py-1 rounded-lg bg-pink-500 text-white text-[10px] font-bold">✕</button>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <input type="number" value="${v.price}" oninput="pmVariants[${i}].price=parseFloat(this.value)||0" placeholder="Price" class="rounded-lg border px-2 py-1 text-[11px] bg-white dark:bg-slate-900" />
+            <input type="number" value="${v.resellerPrice}" oninput="pmVariants[${i}].resellerPrice=parseFloat(this.value)||0" placeholder="Reseller" class="rounded-lg border px-2 py-1 text-[11px] bg-white dark:bg-slate-900" />
+            <select onchange="pmVariants[${i}].status=this.value" class="rounded-lg border px-1 py-1 text-[10px] font-bold bg-white dark:bg-slate-900">
+              <option value="ONLINE" ${v.status==='ONLINE'?'selected':''}>Online</option>
+              <option value="OUT_OF_STOCK" ${v.status==='OUT_OF_STOCK'?'selected':''}>Out of Stock</option>
+            </select>
+          </div>
+        </div>
+      `).join('');
+    }
+    function addPmVariant() {
+      pmVariants.push({ label: '', price: 0, resellerPrice: 0, status: 'ONLINE' });
+      renderPmVariants();
+    }
+    function savePanelModal() {
+      const id = document.getElementById('pm-id').value;
+      const name = document.getElementById('pm-name').value.trim();
+      if (!name) { toast('Panel name required!', 'error'); return; }
+      const obj = {
+        id: id || ('p' + Date.now()),
+        name,
+        category: document.getElementById('pm-cat').value.trim() || 'Free Fire Non Root',
+        status: document.getElementById('pm-status').value,
+        image: document.getElementById('pm-image').value.trim() || `https://placehold.co/200x200/0ea5e9/ffffff?text=${encodeURIComponent(name.slice(0,8))}`,
+        videoUrl: document.getElementById('pm-video').value.trim(),
+        notice: document.getElementById('pm-notice').value.trim(),
+        rules: document.getElementById('pm-rules').value.trim(),
+        details: document.getElementById('pm-details').value.trim(),
+        setup: document.getElementById('pm-setup').value.trim(),
+        links: document.getElementById('pm-links').value.trim(),
+        variants: pmVariants.filter(v => v.label.trim())
+      };
+      if (id) {
+        const i = db.panels.findIndex(x => x.id === id);
+        if (i !== -1) db.panels[i] = obj;
+        toast('Panel updated!', 'success');
+      } else {
+        db.panels.push(obj);
+        toast('New panel added!', 'success');
+      }
+      syncPath('products', db.panels);
+      document.getElementById('panel-modal').classList.add('hidden');
+      renderPanels(); renderDashboard();
+    }
+
+    // ==================== SETTINGS ====================
+    function renderSettings() {
+      updateFirebaseIndicator();
+      document.getElementById('set-avatar-preview').src = db.settings.adminAvatar;
+      document.getElementById('set-esewa-preview').src = db.settings.esewaQR;
+      document.getElementById('set-esewa-name').value = db.settings.esewaName || '';
+      document.getElementById('set-esewa-number').value = db.settings.esewaNumber || '';
+      document.getElementById('set-bank-preview').src = db.settings.bankQR;
+      document.getElementById('set-bank-name').value = db.settings.bankName || '';
+      document.getElementById('set-bank-number').value = db.settings.bankNumber || '';
+      document.getElementById('set-wa-link').value = db.settings.waLink || '';
+      document.getElementById('set-tt-link').value = db.settings.ttLink || '';
+      document.getElementById('set-wa-group').value = db.settings.waGroup || '';
+      document.getElementById('set-popup-enabled').checked = !!db.settings.popupEnabled;
+      document.getElementById('set-banners-list').innerHTML = (db.settings.banners || []).map((b, i) => `
+        <div class="flex items-center justify-between gap-2 bg-slate-100 dark:bg-slate-800 p-2 rounded-xl">
+          <img src="${b}" class="w-20 h-10 object-cover rounded-lg" />
+          <button onclick="removeBanner(${i})" class="px-2.5 py-1 rounded-lg bg-pink-500 text-white text-[10px] font-bold">Remove</button>
+        </div>
+      `).join('');
+    }
+    function removeBanner(i) {
+      db.settings.banners.splice(i, 1);
+      syncPath('settings/banners', db.settings.banners);
+      renderSettings();
+    }
+    function uploadSettingImage(input, key) {
+      const f = input.files && input.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = e => {
+        db.settings[key] = e.target.result;
+        syncPath(`settings/${key}`, db.settings[key]);
+        if (key === 'adminAvatar') syncPath('settings/storeAvatar', db.settings[key]);
+        renderSettings(); renderDashboard(); toast('Image updated!', 'success');
+      };
+      r.readAsDataURL(f);
+    }
+    function addBannerUrl() {
+      const u = document.getElementById('set-new-banner').value.trim(); if (!u) return;
+      db.settings.banners.push(u);
+      syncPath('settings/banners', db.settings.banners);
+      document.getElementById('set-new-banner').value = '';
+      renderSettings(); toast('Banner added!', 'success');
+    }
+    function addBannerFile(input) {
+      const f = input.files && input.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = e => {
+        db.settings.banners.push(e.target.result);
+        syncPath('settings/banners', db.settings.banners);
+        renderSettings(); toast('Banner uploaded!', 'success');
+      };
+      r.readAsDataURL(f);
+    }
+    function saveSettings() {
+      db.settings.esewaName = document.getElementById('set-esewa-name').value.trim();
+      db.settings.esewaNumber = document.getElementById('set-esewa-number').value.trim();
+      db.settings.bankName = document.getElementById('set-bank-name').value.trim();
+      db.settings.bankNumber = document.getElementById('set-bank-number').value.trim();
+      db.settings.waLink = document.getElementById('set-wa-link').value.trim();
+      db.settings.ttLink = document.getElementById('set-tt-link').value.trim();
+      db.settings.waGroup = document.getElementById('set-wa-group').value.trim();
+      db.settings.popupEnabled = document.getElementById('set-popup-enabled').checked;
+      syncPath('settings', db.settings);
+      toast('All settings saved!', 'success');
+    }
+
+    // Subtle Slow Snowfall Animation
+    function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, flakes = [];
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+      window.addEventListener('resize', resize); resize();
+      for (let i = 0; i < 40; i++) flakes.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*2.3+0.8, s: Math.random()*0.6+0.2, d: Math.random()*Math.PI*2 });
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = document.documentElement.classList.contains('dark') ? 'rgba(224,242,254,0.4)' : 'rgba(14,165,233,0.22)';
+        flakes.forEach(f => {
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill();
+          f.y += f.s; f.x += Math.sin(f.d)*0.3; f.d += 0.01;
+          if (f.y > h) { f.y = -5; f.x = Math.random()*w; }
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    window.onload = () => {
+      renderDashboard();
+      initSnow();
+      initFirebaseListeners();
+    };
+  </script>
+</body>
+</html>
