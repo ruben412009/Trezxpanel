@@ -213,7 +213,7 @@
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       background: #0f172a;
-      aspect-ratio: 16 / 8;
+      aspect-ratio: 4 / 3;
     }
     .carousel-track {
       display: flex;
@@ -736,7 +736,42 @@
     .toast.ok { background: #10b981; }
     .toast.err { background: #ef4444; }
     .toast.info { background: #0284c7; }
-  </style>
+
+}
+ .disc-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 999px;
+ z-index: 5;
+}
+
+.price-old {
+  text-decoration: line-through;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-right: 4px;
+}
+
+.price-new {
+  color: #0284c7;
+  font-weight: 800;
+}
+
+.var-disc-pill {
+  background: #0ea5e9;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+</style>
 </head>
 <body>
 
@@ -1471,6 +1506,67 @@
     function openNotifications() {
       toast('Flash Sale live! Up to 50% off on selected panels.', 'info');
     }
+function roundPrice(num) {
+  return Math.round(Number(num) || 0);
+}
+
+function getDiscountedPrice(actualPrice, manualDiscountPrice, panelAllDiscountPct) {
+  const actual = Number(actualPrice) || 0;
+  const manual = Number(manualDiscountPrice) || 0;
+  const allPct = Number(panelAllDiscountPct) || 0;
+
+  if (manual > 0 && manual < actual) {
+    const final = roundPrice(manual);
+    const pct = actual > 0 ? Math.round(((actual - final) / actual) * 100) : 0;
+    return { actual, final, pct };
+  }
+
+  if (allPct > 0 && allPct < 100) {
+    const rawDiscounted = actual - (actual * allPct) / 100;
+    const final = roundPrice(rawDiscounted);
+    return { actual, final, pct: Math.round(allPct) };
+  }
+
+  return { actual, final: roundPrice(actual), pct: 0 };
+}
+function getPanelStartingPrice(panel) {
+ const vars = (Array.isArray(panel.variations) && panel.variations.length) ? panel.variations : (Array.isArray(panel.variants) ? panel.variants : []);
+  if (!vars.length) return { actual: 0, final: 0, pct: 0 };
+
+  let best = null;
+  for (const v of vars) {
+    const d = getDiscountedPrice(v.price, v.discountPrice, panel.allDiscount);
+    if (!best || d.final < best.final) best = d;
+  }
+  return best;
+}
+
+function renderCardDiscountBadge(panel) {
+  const d = getPanelStartingPrice(panel);
+ const pct = d && d.pct > 0 ? d.pct : (d && d.actual > d.final && d.actual > 0 ? Math.round(((d.actual - d.final) / d.actual) * 100) : 0); if (!pct) return "";
+return `<span class="disc-badge">${d.pct || 20}% OFF</span>`;
+}
+
+function renderCardPriceHtml(panel) {
+  const d = getPanelStartingPrice(panel);
+  if (!d) return "";
+  if (d.pct > 0 && d.final < d.actual) {
+   return `<span class="price-old">Rs${d.actual}</span> from <span class="price-new">Rs${d.final}</span>`;
+  }
+return `from <span class="price-new">Rs${d.final}</span>`;
+}
+
+function renderVariationPriceHtml(panel, v) {
+  const d = getDiscountedPrice(v.price, v.discountPrice, panel.allDiscount);
+  if (d.pct > 0 && d.final < d.actual) {
+    return `
+      <span class="price-old">रु${d.actual}</span>
+      <span class="price-new">रु${d.final}</span>
+      <span class="var-disc-pill">${d.pct}% OFF</span>
+    `;
+  }
+  return `<span class="price-new">रु${d.final}</span>`;
+}
 
     function switchView(view) {
       const protectedViews = ['wallet', 'codes', 'transactions', 'profile'];
@@ -1581,10 +1677,10 @@
       <div class="prod-img-wrap">
         <img class="prod-img" src="${p.image}" alt="${p.name}" />
         <span class="badge prod-badge ${bCls}">${p.status}</span>
+${((v,a,f,pct)=>(v=(p.variations&&p.variations[0])||(p.variants&&p.variants[0])||{},a=Number(v.price||v.regularPrice||0),f=Number(v.discountPrice||v.salePrice||a),pct=a>f&&a>0?Math.round((a-f)/a*100):0,pct>0?`<span style="position:absolute;top:8px;left:8px;z-index:99;background:#ef4444;color:#fff;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;">⚡ ${pct}% OFF</span>`:''))()}
       </div>
       <div class="prod-body">
-        <div class="prod-name truncate">${p.name}</div>
-        <div class="prod-price">from <strong>₹${minPrice}</strong></div>
+      <div class="prod-price">${renderCardPriceHtml(p)}</div>
         <button class="btn btn-primary btn-block btn-sm" style="margin-top:auto;" onclick="openProduct('${p.id}')">View</button>
       </div>
     </div>`;
@@ -1682,7 +1778,7 @@
             <span class="text-xs font-extrabold">${v.label}</span>
             <span class="badge ${out ? 'b-red' : 'b-green'}">${out ? 'OUT OF STOCK' : 'ONLINE'}</span>
           </div>
-          <div style="font-size: 13px; font-weight: 800; color: var(--accent);">रू ${price}</div>
+       <div style="margin-top:4px">${renderVariationPriceHtml(selectedProduct, v)}</div>
         </button>`;
       }).join('');
     }
