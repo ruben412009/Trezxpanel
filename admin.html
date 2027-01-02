@@ -459,6 +459,7 @@
           <div><label class="font-bold text-slate-500">Details</label><textarea id="pm-details" rows="2" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5"></textarea></div>
           <div><label class="font-bold text-slate-500">Setup</label><textarea id="pm-setup" rows="2" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5"></textarea></div>
           <div><label class="font-bold text-slate-500">Links</label><textarea id="pm-links" rows="2" class="w-full mt-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5"></textarea></div>
+<input id="pm-all-discount" type="number" min="0" max="99" placeholder="All Discount % (optional)" class="w-full mt-2 rounded-xl px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
         </div>
 
         <!-- Dynamic Variants List -->
@@ -1035,6 +1036,7 @@
       document.getElementById('pm-details').value = p ? p.details : '';
       document.getElementById('pm-setup').value = p ? p.setup : '';
       document.getElementById('pm-links').value = p ? p.links : '';
+document.getElementById('pm-all-discount').value = p && p.allDiscount ? p.allDiscount : '';
       pmVariants = p ? JSON.parse(JSON.stringify(p.variants || [])) : [{ label: '1 Day', price: 100, resellerPrice: 80, status: 'ONLINE' }];
       renderPmVariants();
       document.getElementById('panel-modal').classList.remove('hidden');
@@ -1052,6 +1054,7 @@
           </div>
           <div class="grid grid-cols-3 gap-1.5">
             <input type="number" value="${v.price}" oninput="pmVariants[${i}].price=parseFloat(this.value)||0" placeholder="Price" class="rounded-lg border px-2 py-1 text-[11px] bg-white dark:bg-slate-900" />
+<input type="number" placeholder="Disc ₹" value="${v.discountPrice || ''}" onchange="pmVariants[${i}].discountPrice = Number(this.value) || 0" class="rounded-lg px-2 py-1 text-xs border" />
             <input type="number" value="${v.resellerPrice}" oninput="pmVariants[${i}].resellerPrice=parseFloat(this.value)||0" placeholder="Reseller" class="rounded-lg border px-2 py-1 text-[11px] bg-white dark:bg-slate-900" />
             <select onchange="pmVariants[${i}].status=this.value" class="rounded-lg border px-1 py-1 text-[10px] font-bold bg-white dark:bg-slate-900">
               <option value="ONLINE" ${v.status==='ONLINE'?'selected':''}>Online</option>
@@ -1081,6 +1084,7 @@
         details: document.getElementById('pm-details').value.trim(),
         setup: document.getElementById('pm-setup').value.trim(),
         links: document.getElementById('pm-links').value.trim(),
+allDiscount: Number(document.getElementById('pm-all-discount').value) || 0,
         variants: pmVariants.filter(v => v.label.trim())
       };
       if (id) {
